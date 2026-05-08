@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../services/database_service.dart';
 import '../models/result_model.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 /// Public interface for refreshing history from external widgets (e.g., bottom nav)
 abstract class HistoryRefresh {
@@ -25,7 +26,6 @@ class _HistoryScreenState extends State<HistoryScreen>
   late TabController _tabCtrl;
 
   static const _tabs = ['all', 'ocr', 'barcode', 'label'];
-  static const _tabLabels = ['All', 'OCR', 'QR Code', 'Objects'];
 
   @override
   void initState() {
@@ -55,10 +55,11 @@ class _HistoryScreenState extends State<HistoryScreen>
     } catch (e) {
       setState(() => _isLoading = false);
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Error loading history: $e',
+              l10n.errorLoadingHistory(e.toString()),
               style: GoogleFonts.poppins(),
             ),
           ),
@@ -75,21 +76,23 @@ class _HistoryScreenState extends State<HistoryScreen>
     await DatabaseService.deleteResult(id);
     _load();
     if (mounted) {
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('🗑️  Item deleted', style: GoogleFonts.poppins()),
+          content: Text('🗑️  ${l10n.itemDeleted}', style: GoogleFonts.poppins()),
         ),
       );
     }
   }
 
   Future<void> _clearAll() async {
+    final l10n = AppLocalizations.of(context)!;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => _ConfirmDialog(
-        title: 'Clear History',
-        message: 'Delete all saved results?',
-        confirmLabel: 'Clear All',
+        title: l10n.clearHistory,
+        message: l10n.deleteAllConfirm,
+        confirmLabel: l10n.clear,
         confirmColor: AppColors.errorRed,
         isDark: Theme.of(context).brightness == Brightness.dark,
       ),
@@ -120,6 +123,8 @@ class _HistoryScreenState extends State<HistoryScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    final tabLabels = [l10n.tabAll, l10n.tabOCR, l10n.tabQRCode, l10n.tabObjects];
     final filtered = _filtered;
 
     return Scaffold(
@@ -129,7 +134,7 @@ class _HistoryScreenState extends State<HistoryScreen>
           SliverAppBar(
             pinned: true,
             title: Text(
-              'History',
+              l10n.history,
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
@@ -144,7 +149,7 @@ class _HistoryScreenState extends State<HistoryScreen>
                     color: isDark ? AppColors.darkSub : AppColors.lightSub,
                   ),
                   onPressed: _clearAll,
-                  tooltip: 'Clear all',
+                  tooltip: l10n.clear,
                 ),
             ],
             bottom: PreferredSize(
@@ -177,7 +182,7 @@ class _HistoryScreenState extends State<HistoryScreen>
                       ? AppColors.darkSub
                       : AppColors.lightSub,
                   dividerColor: Colors.transparent,
-                  tabs: _tabLabels.map((l) => Tab(text: l)).toList(),
+                  tabs: tabLabels.map((l) => Tab(text: l)).toList(),
                 ),
               ),
             ),
@@ -238,6 +243,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -257,7 +263,7 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'No history yet',
+            l10n.noHistory,
             style: GoogleFonts.poppins(
               fontSize: 18,
               fontWeight: FontWeight.w700,
@@ -266,7 +272,7 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Your scan results will appear here',
+            l10n.historyEmpty,
             style: GoogleFonts.poppins(
               fontSize: 13,
               color: isDark ? AppColors.darkSub : AppColors.lightSub,
@@ -294,6 +300,7 @@ class _HistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final d = result.createdAt;
     final dateStr =
         '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}  '
@@ -388,7 +395,7 @@ class _HistoryCard extends StatelessWidget {
             children: [
               _ActionChip(
                 icon: Icons.copy_rounded,
-                label: 'Copy',
+                label: l10n.copy,
                 color: color,
                 isDark: isDark,
                 onTap: () {
@@ -396,7 +403,7 @@ class _HistoryCard extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        '📋  Copied!',
+                        '📋  ${l10n.copied}',
                         style: GoogleFonts.poppins(),
                       ),
                     ),
@@ -428,6 +435,7 @@ class _ActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -472,6 +480,7 @@ class _ConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
       backgroundColor: isDark ? AppColors.darkCard : Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
@@ -494,7 +503,7 @@ class _ConfirmDialog extends StatelessWidget {
         TextButton(
           onPressed: () => Navigator.pop(context, false),
           child: Text(
-            'Cancel',
+            l10n.cancel,
             style: GoogleFonts.poppins(
               color: isDark ? AppColors.darkSub : AppColors.lightSub,
             ),

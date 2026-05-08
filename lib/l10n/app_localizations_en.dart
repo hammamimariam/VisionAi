@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Extract text from your images with precision';
 
   @override
-  String get barcodeDesc => 'Scan QR codes and barcodes instantly';
+  String get barcodeDesc => 'QR · EAN-13 · Code128 · PDF417';
 
   @override
   String get labelingDesc =>
@@ -132,7 +132,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'VisionAI is an intelligent mobile application that uses Firebase ML Kit to offer advanced computer vision features. Built with Flutter for an optimal cross-platform experience.';
 
   @override
-  String get mlKitServices => 'ML Kit services used';
+  String get mlKitServices => 'ML Kit Services';
 
   @override
   String get textRecognition => 'Text Recognition (OCR)';
@@ -151,7 +151,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try our AI tools to analyze your images today.';
 
   @override
-  String get historyEmpty => 'History is empty';
+  String get historyEmpty => 'Your scan results will appear here';
 
   @override
   String get deleteConfirm => 'Are you sure you want to delete?';
@@ -169,7 +169,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureBarcode => 'Code Scanner';
 
   @override
-  String get featureLabel => 'Image AI';
+  String get featureLabel => 'Object AI';
 
   @override
   String get selectSource => 'Select source';
@@ -201,4 +201,344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contact => 'Contact';
+
+  @override
+  String get goodGreetingMorning => 'Good morning,';
+
+  @override
+  String get goodGreetingAfternoon => 'Good afternoon,';
+
+  @override
+  String get goodGreetingEvening => 'Good evening,';
+
+  @override
+  String get aiFeatures => 'AI Features';
+
+  @override
+  String get onDevice => 'On-device';
+
+  @override
+  String get onDeviceAI => 'On-device AI';
+
+  @override
+  String get freePlan => 'Free';
+
+  @override
+  String get featureOCRDesc => 'Extract text from any image';
+
+  @override
+  String get featureBarcodeDesc => 'Scan codes instantly';
+
+  @override
+  String get featureLabelDesc => 'Recognize anything with confidence scores';
+
+  @override
+  String get featureTranslate => 'Translate';
+
+  @override
+  String get featureTranslateDesc => 'Real-time multi-language support';
+
+  @override
+  String get offline => '100% Offline';
+
+  @override
+  String get privacy => 'Privé';
+
+  @override
+  String get realTime => 'Real-time';
+
+  @override
+  String get proTip => 'Pro Tip';
+
+  @override
+  String get ocrTip =>
+      'Best OCR results come from well-lit images with clear fonts.';
+
+  @override
+  String get ocrScanner => 'OCR Scanner';
+
+  @override
+  String get ocrDesc => 'Extract text from any image';
+
+  @override
+  String get readingText => 'Reading text with AI...';
+
+  @override
+  String get extractedText => 'Extracted Text';
+
+  @override
+  String wordsDetected(Object count) {
+    return '$count words detected';
+  }
+
+  @override
+  String get translateText => 'Translate Text';
+
+  @override
+  String get barcodeScanner => 'QR & Barcode Scanner';
+
+  @override
+  String get scanningCodes => 'Scanning for codes...';
+
+  @override
+  String get supportedFormats => 'Supported Formats';
+
+  @override
+  String codesFound(Object count, Object plural) {
+    return '$count Code$plural Found';
+  }
+
+  @override
+  String get detected => '✓ Detected';
+
+  @override
+  String get noBarcodeDetected => 'No codes detected';
+
+  @override
+  String get clearImageHint => 'Try a clearer, well-lit image.';
+
+  @override
+  String get copied => 'Copied!';
+
+  @override
+  String get objectRecognition => 'Object Recognition';
+
+  @override
+  String get objectDesc => 'AI identifies objects with confidence scores';
+
+  @override
+  String get recognizingObjects => 'Recognizing objects...';
+
+  @override
+  String objectsFound(Object count) {
+    return '$count Objects Found';
+  }
+
+  @override
+  String get translateLabels => 'Translate';
+
+  @override
+  String get reTranslate => 'Re-translate';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get textToText => 'Text to text translation (no OCR)';
+
+  @override
+  String get originalText => 'Original text';
+
+  @override
+  String get typeOrPaste => 'Type or paste text here...';
+
+  @override
+  String get translateTo => 'Translate to';
+
+  @override
+  String get translating => 'Translating...';
+
+  @override
+  String translationResult(Object language) {
+    return 'Translation — $language';
+  }
+
+  @override
+  String get translationFailed => 'Échec de traduction';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get continueText => 'Continuer';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get obPage1Title => 'See the World\nDifferently';
+
+  @override
+  String get obPage1Subtitle =>
+      'VisionAid AI uses on-device machine learning to help you understand your visual environment instantly.';
+
+  @override
+  String get obPage2Title => 'Scan, Read &\nTranslate';
+
+  @override
+  String get obPage2Subtitle =>
+      'Extract text from any image with OCR and translate it into your preferred language in real time.';
+
+  @override
+  String get obPage3Title => 'Your Intelligent\nAssistant';
+
+  @override
+  String get obPage3Subtitle =>
+      'Recognize objects with confidence scores, scan QR codes, and get AI insights — all offline.';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get darkModeSub => 'Switch between light and dark themes';
+
+  @override
+  String get appLanguage => 'App Language';
+
+  @override
+  String get feedback => 'Feedback';
+
+  @override
+  String get soundEffects => 'Sound Effects';
+
+  @override
+  String get soundEffectsSub => 'Play sounds on scan results';
+
+  @override
+  String get hapticFeedback => 'Haptic Feedback';
+
+  @override
+  String get hapticFeedbackSub => 'Vibrate on actions';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get signOutConfirm => 'Sign Out';
+
+  @override
+  String get signOutMessage => 'Are you sure you want to sign out?';
+
+  @override
+  String get chooseImageSource => 'Choose Image Source';
+
+  @override
+  String get tapToOpenCamera => 'Tap to open camera or gallery';
+
+  @override
+  String couldNotAccessImage(Object error) {
+    return 'Could not access image: $error';
+  }
+
+  @override
+  String get loginSubtitle => 'Your AI Accessibility Assistant';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signupTitle => 'Sign Up';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get privacyNote => 'All AI processing happens on your device.';
+
+  @override
+  String get aiSubtitle => 'Using on-device AI — no data sent';
+
+  @override
+  String get errUserNotFound => 'No account found for that email.';
+
+  @override
+  String get errWrongPassword => 'Incorrect password. Please try again.';
+
+  @override
+  String get errEmailInUse => 'This email is already registered.';
+
+  @override
+  String get errWeakPassword => 'Password must be at least 6 characters.';
+
+  @override
+  String get errInvalidEmail => 'Please enter a valid email address.';
+
+  @override
+  String get errNetwork => 'Network error. Check your connection.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String errorLoadingHistory(Object error) {
+    return 'Error loading history: $error';
+  }
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get clearHistory => 'Clear History';
+
+  @override
+  String get deleteAllConfirm => 'Delete all saved results?';
+
+  @override
+  String get tabAll => 'Tout';
+
+  @override
+  String get tabOCR => 'OCR';
+
+  @override
+  String get tabQRCode => 'Codes';
+
+  @override
+  String get tabObjects => 'Objets';
+
+  @override
+  String get noHistory => 'No history yet';
+
+  @override
+  String get aboutDescTitle => 'Description';
+
+  @override
+  String get technologies => 'Technologies Used';
+
+  @override
+  String get features => 'Features';
+
+  @override
+  String get featureDarkLight => 'Dark/Light mode';
+
+  @override
+  String get featureMultilingual => 'Multilingual (Français, English, العربية)';
+
+  @override
+  String get featureHistory => 'History (SQLite)';
+
+  @override
+  String get featureNotifications => 'Push Notifications';
+
+  @override
+  String get featureSounds => 'Sound Effects';
+
+  @override
+  String get featureVibration => 'Haptic Feedback';
+
+  @override
+  String get featureCopy => 'Copy to clipboard';
+
+  @override
+  String get featureOffline => 'Fully offline AI processing';
+
+  @override
+  String get documentation => 'Official Documentation';
+
+  @override
+  String get mlKitDocs => 'ML Kit Google Developers';
+
+  @override
+  String get mlKitPub => 'pub.dev ML Kit packages';
 }

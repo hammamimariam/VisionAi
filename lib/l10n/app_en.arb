@@ -62,5 +62,543 @@
   "openSettings": "Open Settings",
   "version": "Version",
   "developer": "Developer",
-  "contact": "Contact"
-}
+  "contact": "Contact",
+  "goodGreetingMorning": "Good morning,",
+  "goodGreetingAfternoon": "Good afternoon,",
+   "goodGreetingEvening": "Good evening,",
+   "@@goodGreetingEvening": {
+     "description": "Evening greeting text"
+   },
+   "aiFeatures": "AI Features",
+   "@@aiFeatures": {
+     "description": "Section title for AI features grid"
+   },
+   "onDevice": "On-device",
+   "@@onDevice": {
+     "description": "Badge text for on-device processing"
+   },
+   "onDeviceAI": "On-device AI",
+   "@@onDeviceAI": {
+     "description": "On-device AI tagline"
+   },
+   "freePlan": "Free",
+   "@@freePlan": {
+     "description": "Plan badge in profile"
+   },
+   "featureOCR": "Advanced OCR",
+   "@@featureOCR": {
+     "description": "Feature card title for OCR"
+   },
+   "featureBarcode": "Code Scanner",
+   "@@featureBarcode": {
+     "description": "Feature card title for Barcode scanning"
+   },
+   "featureLabel": "Object AI",
+   "@@featureLabel": {
+     "description": "Feature card title for Image Labeling"
+   },
+   "featureTranslate": "Translate",
+   "@@featureTranslate": {
+     "description": "Feature card title for Translation"
+   },
+   "featureOCRDesc": "Extract text from any image",
+   "@@featureOCRDesc": {
+     "description": "Feature card subtitle for OCR"
+   },
+   "featureBarcodeDesc": "Scan codes instantly",
+   "@@featureBarcodeDesc": {
+     "description": "Feature card subtitle for Barcode scanning"
+   },
+   "featureLabelDesc": "Recognize anything with confidence scores",
+   "@@featureLabelDesc": {
+     "description": "Feature card subtitle for Image Labeling"
+   },
+   "featureTranslateDesc": "Real-time multi-language support",
+   "@@featureTranslateDesc": {
+     "description": "Feature card subtitle for Translation"
+   },
+   "offline": "100% Offline",
+   "@@offline": {
+     "description": "Stats chip label for offline capability"
+   },
+   "private": "Private",
+   "@@private": {
+     "description": "Stats chip label for privacy"
+   },
+   "realTime": "Real-time",
+   "@@realTime": {
+     "description": "Stats chip label for real-time processing"
+   },
+   "proTip": "Pro Tip",
+   "@@proTip": {
+     "description": "Tip card header"
+   },
+   "ocrTip": "Best OCR results come from well-lit images with clear fonts.",
+   "@@ocrTip": {
+     "description": "Tip card message for OCR"
+   },
+   "welcomeTitle": "Welcome to VisionAI",
+   "@@welcomeTitle": {
+     "description": "Onboarding welcome title"
+   },
+   "welcomeSubtitle": "Choose an ML Kit service to get started",
+   "@@welcomeSubtitle": {
+     "description": "Onboarding welcome subtitle"
+   },
+   "selectSource": "Select source",
+   "@@selectSource": {
+     "description": "Image picker title"
+   },
+   "camera": "Camera",
+   "@@camera": {
+     "description": "Camera option"
+   },
+   "pickFromGallery": "From gallery",
+   "@@pickFromGallery": {
+     "description": "Gallery option"
+   },
+   "savedToHistory": "Result saved",
+   "@@savedToHistory": {
+     "description": "Snackbar message after saving"
+   },
+   "permissionRequired": "Permission required",
+   "@@permissionRequired": {
+     "description": "Permission dialog title"
+   },
+   "permissionMessage": "This feature requires access to camera or gallery.",
+   "@@permissionMessage": {
+     "description": "Permission dialog message"
+   },
+   "openSettings": "Open Settings",
+   "@@openSettings": {
+     "description": "Button to open app settings"
+   },
+   "ocrScanner": "OCR Scanner",
+   "@@ocrScanner": {
+     "description": "OCR screen title"
+   },
+   "ocrDesc": "Extract text from any image",
+   "@@ocrDesc": {
+     "description": "OCR screen subtitle"
+   },
+   "readingText": "Reading text with AI...",
+   "@@readingText": {
+     "description": "AI pulse message for OCR"
+   },
+   "extractedText": "Extracted Text",
+   "@@extractedText": {
+     "description": "Result card title for OCR"
+   },
+   "wordsDetected": "{count} words detected",
+   "@@wordsDetected": {
+     "description": "Word count subtitle for OCR results"
+   },
+   "translateText": "Translate Text",
+   "@@translateText": {
+     "description": "Translate button text"
+   },
+   "originalText": "Original text",
+   "@@originalText": {
+     "description": "Translation screen input label"
+   },
+   "typeOrPaste": "Type or paste text here...",
+   "@@typeOrPaste": {
+     "description": "Translation input placeholder"
+   },
+   "translateTo": "Translate to",
+   "@@translateTo": {
+     "description": "Target language selector label"
+   },
+   "translating": "Translating...",
+   "@@translating": {
+     "description": "Button text while translating"
+   },
+   "translate": "Translate",
+   "@@translate": {
+     "description": "Translate button text"
+   },
+   "translationResult": "Translation — {language}",
+   "@@translationResult": {
+     "description": "Translation result header"
+   },
+   "textToText": "Text to text translation (no OCR)",
+   "@@textToText": {
+     "description": "Translate screen subtitle"
+   },
+   "objectRecognition": "Object Recognition",
+   "@@objectRecognition": {
+     "description": "Label screen title"
+   },
+   "objectDesc": "AI identifies objects with confidence scores",
+   "@@objectDesc": {
+     "description": "Label screen subtitle"
+   },
+   "recognizingObjects": "Recognizing objects...",
+   "@@recognizingObjects": {
+     "description": "AI pulse message for labeling"
+   },
+   "objectsFound": "{count} Objects Found",
+   "@@objectsFound": {
+     "description": "Results count for labeling"
+   },
+   "translateLabels": "Translate",
+   "@@translateLabels": {
+     "description": "Translate button for labels"
+   },
+   "reTranslate": "Re-translate",
+   "@@reTranslate": {
+     "description": "Button to re-translate labels"
+   },
+   "barcodeScanner": "QR & Barcode Scanner",
+   "@@barcodeScanner": {
+     "description": "Barcode screen title"
+   },
+   "barcodeDesc": "QR · EAN-13 · Code128 · PDF417",
+   "@@barcodeDesc": {
+     "description": "Barcode screen subtitle"
+   },
+   "scanningCodes": "Scanning for codes...",
+   "@@scanningCodes": {
+     "description": "AI pulse message for barcode"
+   },
+   "supportedFormats": "Supported Formats",
+   "@@supportedFormats": {
+     "description": "Barcode formats section title"
+   },
+   "codesFound": "{count} Code{plural} Found",
+   "@@codesFound": {
+     "description": "Results count for barcodes"
+   },
+   "detected": "✓ Detected",
+   "@@detected": {
+     "description": "Badge for detected barcodes"
+   },
+   "noBarcodeDetected": "No codes detected",
+   "@@noBarcodeDetected": {
+     "description": "Empty state message"
+   },
+   "clearImageHint": "Try a clearer, well-lit image.",
+   "@@clearImageHint": {
+     "description": "Hint for barcode empty state"
+   },
+   "barcodeFormat": "Format",
+   "@@barcodeFormat": {
+     "description": "Barcode format label"
+   },
+   "barcodeType": "Type",
+   "@@barcodeType": {
+     "description": "Barcode type label"
+   },
+   "copyValue": "Copy value",
+   "@@copyValue": {
+     "description": "Copy button tooltip for barcode value"
+   },
+   "history": "History",
+   "@@history": {
+     "description": "History tab label and screen title"
+   },
+   "noHistory": "No history yet",
+   "@@noHistory": {
+     "description": "Empty history state title"
+   },
+   "historyEmpty": "Your scan results will appear here",
+   "@@historyEmpty": {
+     "description": "Empty history state message"
+   },
+   "clearHistory": "Clear History",
+   "@@clearHistory": {
+     "description": "Clear all history button"
+   },
+   "deleteAllConfirm": "Delete all saved results?",
+   "@@deleteAllConfirm": {
+     "description": "Clear history dialog message"
+   },
+   "errorLoadingHistory": "Error loading history: {error}",
+   "@@errorLoadingHistory": {
+     "description": "History load error message"
+   },
+   "itemDeleted": "Item deleted",
+   "@@itemDeleted": {
+     "description": "Snackbar after deleting item"
+   },
+   "copied": "Copied!",
+   "@@copied": {
+     "description": "Copy confirmation"
+   },
+   "settings": "Settings",
+   "@@settings": {
+     "description": "Settings screen title"
+   },
+   "appearance": "Appearance",
+   "@@appearance": {
+     "description": "Settings section title"
+   },
+   "darkMode": "Dark Mode",
+   "@@darkMode": {
+     "description": "Dark mode toggle title"
+   },
+   "darkModeSub": "Switch between light and dark themes",
+   "@@darkModeSub": {
+     "description": "Dark mode toggle subtitle"
+   },
+   "appLanguage": "App Language",
+   "@@appLanguage": {
+     "description": "Language setting title"
+   },
+   "feedback": "Feedback",
+   "@@feedback": {
+     "description": "Settings section title"
+   },
+   "soundEffects": "Sound Effects",
+   "@@soundEffects": {
+     "description": "Sound toggle title"
+   },
+   "soundEffectsSub": "Play sounds on scan results",
+   "@@soundEffectsSub": {
+     "description": "Sound toggle subtitle"
+   },
+   "hapticFeedback": "Haptic Feedback",
+   "@@hapticFeedback": {
+     "description": "Vibration toggle title"
+   },
+   "hapticFeedbackSub": "Vibrate on actions",
+   "@@hapticFeedbackSub": {
+     "description": "Vibration toggle subtitle"
+   },
+   "account": "Account",
+   "@@account": {
+     "description": "Settings section title"
+   },
+   "signOut": "Sign Out",
+   "@@signOut": {
+     "description": "Sign out button"
+   },
+   "signOutSub": "Sign out of your account",
+   "@@signOutSub": {
+     "description": "Sign out button subtitle"
+   },
+   "signOutConfirm": "Sign Out",
+   "@@signOutConfirm": {
+     "description": "Sign out dialog title"
+   },
+   "signOutMessage": "Are you sure you want to sign out?",
+   "@@signOutMessage": {
+     "description": "Sign out dialog message"
+   },
+   "about": "About",
+   "@@about": {
+     "description": "About screen title"
+   },
+   "aboutTitle": "About VisionAI",
+   "@@aboutTitle": {
+     "description": "About screen header title"
+   },
+   "aboutDescription": "VisionAI is an intelligent mobile application that uses Firebase ML Kit to offer advanced computer vision features. Built with Flutter for an optimal cross-platform experience.",
+   "@@aboutDescription": {
+     "description": "About screen description"
+   },
+   "aboutDescTitle": "Description",
+   "@@aboutDescTitle": {
+     "description": "About screen description card title"
+   },
+   "mlKitServices": "ML Kit Services",
+   "@@mlKitServices": {
+     "description": "About section title"
+   },
+   "textRecognition": "Text Recognition (OCR)",
+   "@@textRecognition": {
+     "description": "ML Kit service name"
+   },
+   "barcodeScanning": "Barcode Scanning",
+   "@@barcodeScanning": {
+     "description": "ML Kit service name"
+   },
+   "imageLabeling": "Image Labeling",
+   "@@imageLabeling": {
+     "description": "ML Kit service name"
+   },
+   "poweredByMLKit": "Powered by Firebase ML Kit",
+   "@@poweredByMLKit": {
+     "description": "About screen badge"
+   },
+   "technologies": "Technologies Used",
+   "@@technologies": {
+     "description": "About section title"
+   },
+   "features": "Features",
+   "@@features": {
+     "description": "About section title"
+   },
+   "featureDarkLight": "Dark/Light mode",
+   "@@featureDarkLight": {
+     "description": "Feature list item"
+   },
+   "featureMultilingual": "Multilingual (Français, English, العربية)",
+   "@@featureMultilingual": {
+     "description": "Feature list item"
+   },
+   "featureHistory": "History (SQLite)",
+   "@@featureHistory": {
+     "description": "Feature list item"
+   },
+   "featureNotifications": "Push Notifications",
+   "@@featureNotifications": {
+     "description": "Feature list item"
+   },
+   "featureSounds": "Sound Effects",
+   "@@featureSounds": {
+     "description": "Feature list item"
+   },
+   "featureVibration": "Haptic Feedback",
+   "@@featureVibration": {
+     "description": "Feature list item"
+   },
+   "featureCopy": "Copy to clipboard",
+   "@@featureCopy": {
+     "description": "Feature list item"
+   },
+   "featureOffline": "Fully offline AI processing",
+   "@@featureOffline": {
+     "description": "Feature list item"
+   },
+   "documentation": "Official Documentation",
+   "@@documentation": {
+     "description": "About section title"
+   },
+   "mlKitDocs": "ML Kit Google Developers",
+   "@@mlKitDocs": {
+     "description": "Link label"
+   },
+   "mlKitPub": "pub.dev ML Kit packages",
+   "@@mlKitPub": {
+     "description": "Link label"
+   },
+   "footerProject": "Mini-project — Mobile Programming\nInstructor: S. Hadhri",
+   "@@footerProject": {
+     "description": "About screen footer"
+   },
+   "onboardingTitle": "Onboarding",
+   "@@onboardingTitle": {
+     "description": "Onboarding screen title"
+   },
+   "skip": "Skip",
+   "@@skip": {
+     "description": "Skip onboarding button"
+   },
+   "continue": "Continue",
+   "@@continue": {
+     "description": "Continue onboarding button"
+   },
+   "getStarted": "Get Started",
+   "@@getStarted": {
+     "description": "Final onboarding button"
+   },
+   "obPage1Title": "See the World\nDifferently",
+   "@@obPage1Title": {
+     "description": "Onboarding page 1 title"
+   },
+   "obPage1Subtitle": "VisionAid AI uses on-device machine learning to help you understand your visual environment instantly.",
+   "@@obPage1Subtitle": {
+     "description": "Onboarding page 1 subtitle"
+   },
+   "obPage2Title": "Scan, Read &\nTranslate",
+   "@@obPage2Title": {
+     "description": "Onboarding page 2 title"
+   },
+   "obPage2Subtitle": "Extract text from any image with OCR and translate it into your preferred language in real time.",
+   "@@obPage2Subtitle": {
+     "description": "Onboarding page 2 subtitle"
+   },
+   "obPage3Title": "Your Intelligent\nAssistant",
+   "@@obPage3Title": {
+     "description": "Onboarding page 3 title"
+   },
+   "obPage3Subtitle": "Recognize objects with confidence scores, scan QR codes, and get AI insights — all offline.",
+   "@@obPage3Subtitle": {
+     "description": "Onboarding page 3 subtitle"
+   },
+   "loginTitle": "Sign In",
+   "@@loginTitle": {
+     "description": "Login screen header"
+   },
+   "signupTitle": "Sign Up",
+   "@@signupTitle": {
+     "description": "Signup screen header"
+   },
+   "fullName": "Full Name",
+   "@@fullName": {
+     "description": "Name input label"
+   },
+   "emailAddress": "Email Address",
+   "@@emailAddress": {
+     "description": "Email input label"
+   },
+   "password": "Password",
+   "@@password": {
+     "description": "Password input label"
+   },
+   "createAccount": "Create Account",
+   "@@createAccount": {
+     "description": "Sign up button"
+   },
+   "signIn": "Sign In",
+   "@@signIn": {
+     "description": "Sign in button"
+   },
+   "privacyNote": "All AI processing happens on your device.",
+   "@@privacyNote": {
+     "description": "Login screen privacy note"
+   },
+   "loginSubtitle": "Your AI Accessibility Assistant",
+   "@@loginSubtitle": {
+     "description": "Login screen subtitle"
+   },
+   "errUserNotFound": "No account found for that email.",
+   "@@errUserNotFound": {
+     "description": "Authentication error: user not found"
+   },
+   "errWrongPassword": "Incorrect password. Please try again.",
+   "@@errWrongPassword": {
+     "description": "Authentication error: wrong password"
+   },
+   "errEmailInUse": "This email is already registered.",
+   "@@errEmailInUse": {
+     "description": "Authentication error: email already in use"
+   },
+   "errWeakPassword": "Password must be at least 6 characters.",
+   "@@errWeakPassword": {
+     "description": "Authentication error: weak password"
+   },
+   "errInvalidEmail": "Please enter a valid email address.",
+   "@@errInvalidEmail": {
+     "description": "Authentication error: invalid email"
+   },
+   "errNetwork": "Network error. Check your connection.",
+   "@@errNetwork": {
+     "description": "Authentication error: network error"
+   },
+   "errGeneric": "Something went wrong. Please try again.",
+   "@@errGeneric": {
+     "description": "Generic authentication error"
+   },
+   "chooseImageSource": "Choose Image Source",
+   "@@chooseImageSource": {
+     "description": "Image picker bottom sheet title"
+   },
+   "tapToOpenCamera": "Tap to open camera or gallery",
+   "@@tapToOpenCamera": {
+     "description": "Image picker hint text"
+   },
+   "couldNotAccessImage": "Could not access image: {error}",
+   "@@couldNotAccessImage": {
+     "description": "Image picker error message"
+   },
+    "aiSubtitle": "Using on-device AI — no data sent",
+    "@@aiSubtitle": {
+      "description": "AI pulse widget subtitle"
+    },
+    "aiProcessing": "AI processing...",
+    "@@aiProcessing": {
+      "description": "AI-specific processing text"
+    }
+  }

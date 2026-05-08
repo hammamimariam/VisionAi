@@ -5,10 +5,12 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'barcode_screen.dart';
 import 'label_screen.dart';
-import 'ocr_screen.dart';            // ✅ added
+import 'ocr_screen.dart';
 import 'translate_text_screen.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,6 +18,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     final user = AuthService().currentUser;
     final settings = context.watch<AppSettings>();
 
@@ -30,13 +33,15 @@ class HomeScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(22, 16, 22, 0),
                 child: Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('Good ${_greeting()},',
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                          )),
+                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                       Text(
+                         _greeting(context),
+                         style: GoogleFonts.poppins(
+                           fontSize: 13,
+                           color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                         ),
+                       ),
+
                       Text(
                         _displayName(user?.email),
                         style: GoogleFonts.poppins(
@@ -46,7 +51,6 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ]),
-                  ),
                   // Theme toggle
                   GestureDetector(
                     onTap: () => settings.toggleDarkMode(),
@@ -84,23 +88,23 @@ class HomeScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(22, 32, 22, 16),
               child: Row(children: [
-                Text('AI Features',
-                    style: GoogleFonts.poppins(
-                      fontSize: 18, fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.darkText : AppColors.lightText,
-                      letterSpacing: -0.3,
-                    )),
-                const Spacer(),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.secondary.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text('On-device',
-                      style: GoogleFonts.poppins(
-                        color: AppColors.secondary, fontSize: 11, fontWeight: FontWeight.w600,
-                      )),
+                 Text(l10n.aiFeatures,
+                     style: GoogleFonts.poppins(
+                       fontSize: 18, fontWeight: FontWeight.w700,
+                       color: isDark ? AppColors.darkText : AppColors.lightText,
+                       letterSpacing: -0.3,
+                     )),
+                 const Spacer(),
+                 Container(
+                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                   decoration: BoxDecoration(
+                     color: AppColors.secondary.withOpacity(0.12),
+                     borderRadius: BorderRadius.circular(8),
+                   ),
+                   child: Text(l10n.onDevice,
+                       style: GoogleFonts.poppins(
+                         color: AppColors.secondary, fontSize: 11, fontWeight: FontWeight.w600,
+                       )),
                 ),
               ]),
             ),
@@ -120,8 +124,8 @@ class HomeScreen extends StatelessWidget {
                 _FeatureCard(
                   gradient: AppColors.purpleGradient,
                   icon: Icons.document_scanner_rounded,
-                  title: 'OCR Scanner',
-                  subtitle: 'Extract text from any image',
+                  title: l10n.featureOCR,
+                  subtitle: l10n.featureOCRDesc,
                   badge: 'TEXT',
                   glowColor: AppColors.primary,
                   onTap: () => _push(context, const OcrScreen()),
@@ -131,8 +135,8 @@ class HomeScreen extends StatelessWidget {
                 _FeatureCard(
                   gradient: AppColors.tealGradient,
                   icon: Icons.qr_code_scanner_rounded,
-                  title: 'QR & Barcode',
-                  subtitle: 'Scan codes instantly',
+                  title: l10n.featureBarcode,
+                  subtitle: l10n.featureBarcodeDesc,
                   badge: 'SCAN',
                   glowColor: AppColors.secondary,
                   onTap: () => _push(context, const BarcodeScreen()),
@@ -142,8 +146,8 @@ class HomeScreen extends StatelessWidget {
                 _FeatureCard(
                   gradient: AppColors.coralGradient,
                   icon: Icons.image_search_rounded,
-                  title: 'Object AI',
-                  subtitle: 'Recognize anything with confidence scores',
+                  title: l10n.featureLabel,
+                  subtitle: l10n.featureLabelDesc,
                   badge: 'VISION',
                   glowColor: AppColors.accent,
                   onTap: () => _push(context, const LabelScreen()),
@@ -153,8 +157,8 @@ class HomeScreen extends StatelessWidget {
                 _FeatureCard(
                   gradient: AppColors.goldGradient,
                   icon: Icons.translate_rounded,
-                  title: 'Translate',
-                  subtitle: 'Real-time multi-language support',
+                  title: l10n.featureTranslate,
+                  subtitle: l10n.featureTranslateDesc,
                   badge: 'LANGUAGE',
                   glowColor: AppColors.gold,
                   onTap: () => _push(context, const TranslateTextScreen()),
@@ -187,11 +191,12 @@ class HomeScreen extends StatelessWidget {
   void _push(BuildContext ctx, Widget screen) =>
       Navigator.push(ctx, MaterialPageRoute(builder: (_) => screen));
 
-  String _greeting() {
+  String _greeting(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final h = DateTime.now().hour;
-    if (h < 12) return 'morning';
-    if (h < 17) return 'afternoon';
-    return 'evening';
+    if (h < 12) return l10n.goodGreetingMorning;
+    if (h < 17) return l10n.goodGreetingAfternoon;
+    return l10n.goodGreetingEvening;
   }
 
   String _displayName(String? email) {
@@ -385,14 +390,15 @@ class _StatsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(children: [
-      _StatChip(icon: Icons.offline_bolt_rounded, label: '100% Offline',
+      _StatChip(icon: Icons.offline_bolt_rounded, label: l10n.offline,
           color: AppColors.secondary, isDark: isDark),
       const SizedBox(width: 10),
-      _StatChip(icon: Icons.security_rounded, label: 'Private',
-          color: AppColors.primary, isDark: isDark),
+       _StatChip(icon: Icons.security_rounded, label: l10n.privacy,
+           color: AppColors.primary, isDark: isDark),
       const SizedBox(width: 10),
-      _StatChip(icon: Icons.speed_rounded, label: 'Real-time',
+      _StatChip(icon: Icons.speed_rounded, label: l10n.realTime,
           color: AppColors.accentWarm, isDark: isDark),
     ]);
   }
@@ -404,23 +410,42 @@ class _StatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: color.withOpacity(isDark ? 0.1 : 0.07),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: color.withOpacity(0.2)),
-        ),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(height: 5),
-          Text(label,
-              style: GoogleFonts.poppins(
-                color: color, fontSize: 10, fontWeight: FontWeight.w600,
-              )),
-        ]),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(isDark ? 0.08 : 0.05),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.primary.withOpacity(0.18)),
       ),
+      child: Row(children: [
+        Container(
+          width: 40, height: 40,
+          decoration: BoxDecoration(
+            color: AppColors.primary.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Icon(Icons.tips_and_updates_rounded,
+              color: AppColors.primary, size: 20),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l10n.proTip,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w700, fontSize: 13,
+                  color: AppColors.primary,
+                )),
+            Text(l10n.ocrTip,
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                  height: 1.4,
+                )),
+          ]),
+        ),
+      ]),
     );
   }
 }

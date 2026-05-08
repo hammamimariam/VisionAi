@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../l10n/app_localizations.dart';
 
 class AiPulseWidget extends StatefulWidget {
   final String message;
@@ -42,6 +43,7 @@ class _AiPulseWidgetState extends State<AiPulseWidget>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.all(32),
@@ -130,7 +132,7 @@ class _AiPulseWidgetState extends State<AiPulseWidget>
           ),
           const SizedBox(height: 6),
           Text(
-            'Using on-device AI — no data sent',
+            l10n.aiSubtitle,
             style: GoogleFonts.poppins(
               color: isDark ? const Color(0xFF8080B0) : const Color(0xFF6B7280),
               fontSize: 11,

@@ -3,6 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_button.dart';
+import '../l10n/app_localizations.dart';
+import 'main_shell.dart';
+
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -47,34 +50,54 @@ class _LoginScreenState extends State<LoginScreen>
       _isLoading = true;
       _error = '';
     });
+
     try {
+      final email = _emailCtrl.text.trim();
+      final password = _passCtrl.text;
+
       if (_isSignup) {
-        await _auth.signup(
-          _emailCtrl.text.trim(), _passCtrl.text, _nameCtrl.text.trim(),
-        );
+        final name = _nameCtrl.text.trim();
+        debugPrint('Auth: signing up email=$email name=$name');
+
+        await _auth.signup(email, password, name);
+        debugPrint('Auth: signup success uid=${_auth.currentUser?.uid}');
       } else {
-        await _auth.login(_emailCtrl.text.trim(), _passCtrl.text);
+        debugPrint('Auth: signing in email=$email');
+
+        await _auth.login(email, password);
+        debugPrint('Auth: login success uid=${_auth.currentUser?.uid}');
       }
-    } catch (e) {
-      setState(() => _error = _mapError(e.toString()));
+
+      // Force UI/routing update: after logout+login sometimes the gate stream
+      // doesn't rebuild the visible route as expected.
+      if (mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const MainShell()),
+        );
+      }
+      } catch (e) {
+      debugPrint('Auth: failed error=$e');
+      setState(() => _error = _mapError(e.toString(), context));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  String _mapError(String e) {
-    if (e.contains('user-not-found')) return 'No account found for that email.';
-    if (e.contains('wrong-password')) return 'Incorrect password. Please try again.';
-    if (e.contains('email-already-in-use')) return 'This email is already registered.';
-    if (e.contains('weak-password')) return 'Password must be at least 6 characters.';
-    if (e.contains('invalid-email')) return 'Please enter a valid email address.';
-    if (e.contains('network')) return 'Network error. Check your connection.';
-    return 'Something went wrong. Please try again.';
+  String _mapError(String e, BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    if (e.contains('user-not-found')) return l10n.errUserNotFound;
+    if (e.contains('wrong-password')) return l10n.errWrongPassword;
+    if (e.contains('email-already-in-use')) return l10n.errEmailInUse;
+    if (e.contains('weak-password')) return l10n.errWeakPassword;
+    if (e.contains('invalid-email')) return l10n.errInvalidEmail;
+    if (e.contains('network')) return l10n.errNetwork;
+    return l10n.errGeneric;
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
@@ -121,21 +144,21 @@ class _LoginScreenState extends State<LoginScreen>
                 child: const Icon(Icons.visibility_rounded, color: Colors.white, size: 38),
               ),
               const SizedBox(height: 20),
-              Text(
-                'VisionAid AI',
-                style: GoogleFonts.poppins(
-                  fontSize: 28, fontWeight: FontWeight.w800,
-                  color: isDark ? AppColors.darkText : AppColors.lightText,
-                  letterSpacing: -0.8,
-                ),
-              ),
-              Text(
-                'Your AI Accessibility Assistant',
-                style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                ),
-              ),
+               Text(
+                 l10n.appTitle,
+                 style: GoogleFonts.poppins(
+                   fontSize: 28, fontWeight: FontWeight.w800,
+                   color: isDark ? AppColors.darkText : AppColors.lightText,
+                   letterSpacing: -0.8,
+                 ),
+               ),
+               Text(
+                 l10n.loginSubtitle,
+                 style: GoogleFonts.poppins(
+                   fontSize: 13,
+                   color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                 ),
+               ),
               const SizedBox(height: 40),
 
               // Card
@@ -156,37 +179,37 @@ class _LoginScreenState extends State<LoginScreen>
                   ],
                 ),
                 child: Column(children: [
-                  // Toggle header
-                  Container(
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.darkCardAlt : AppColors.lightBg,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(children: [
-                      _TabBtn(label: 'Sign In', active: !_isSignup,
-                          onTap: () => setState(() { _isSignup = false; _error = ''; })),
-                      _TabBtn(label: 'Sign Up', active: _isSignup,
-                          onTap: () => setState(() { _isSignup = true; _error = ''; })),
-                    ]),
-                  ),
+                   // Toggle header
+                   Container(
+                     decoration: BoxDecoration(
+                       color: isDark ? AppColors.darkCardAlt : AppColors.lightBg,
+                       borderRadius: BorderRadius.circular(14),
+                     ),
+                     child: Row(children: [
+                       _TabBtn(label: l10n.signIn, active: !_isSignup,
+                           onTap: () => setState(() { _isSignup = false; _error = ''; })),
+                       _TabBtn(label: l10n.signupTitle, active: _isSignup,
+                           onTap: () => setState(() { _isSignup = true; _error = ''; })),
+                     ]),
+                   ),
                   const SizedBox(height: 26),
 
                   // Fields
                   if (_isSignup) ...[
                     _Field(
-                      ctrl: _nameCtrl, hint: 'Full Name',
+                      ctrl: _nameCtrl, hint: l10n.fullName,
                       icon: Icons.person_outline_rounded,
                     ),
                     const SizedBox(height: 14),
                   ],
                   _Field(
-                    ctrl: _emailCtrl, hint: 'Email Address',
+                    ctrl: _emailCtrl, hint: l10n.emailAddress,
                     icon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
                   ),
                   const SizedBox(height: 14),
                   _Field(
-                    ctrl: _passCtrl, hint: 'Password',
+                    ctrl: _passCtrl, hint: l10n.password,
                     icon: Icons.lock_outline_rounded,
                     obscure: _obscure,
                     suffix: IconButton(
@@ -224,7 +247,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                   // CTA
                   GradientButton(
-                    label: _isSignup ? 'Create Account' : 'Sign In',
+                    label: _isSignup ? l10n.createAccount : l10n.signIn,
                     onTap: _isLoading ? null : _authenticate,
                     gradient: AppColors.primaryGradient,
                     isLoading: _isLoading,
@@ -234,14 +257,14 @@ class _LoginScreenState extends State<LoginScreen>
               ),
               const SizedBox(height: 32),
 
-              // Privacy note
-              Text(
-                '🔒  All AI processing happens on your device.',
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                ),
-              ),
+               // Privacy note
+               Text(
+                 '🔒  ${l10n.privacyNote}',
+                 style: GoogleFonts.poppins(
+                   fontSize: 12,
+                   color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                 ),
+               ),
               const SizedBox(height: 32),
             ]),
           ),

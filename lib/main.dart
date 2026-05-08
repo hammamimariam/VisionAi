@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'services/auth_service.dart';
 import 'services/settings_service.dart';
-import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'firebase_options.dart';
+import 'l10n/app_localizations.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,17 +30,10 @@ void main() async {
     debugPrint(s.toString());
   }
 
-  try {
-    await NotificationService.initialize();
-    debugPrint('✅ Notifications OK');
-  } catch (e) {
-    debugPrint('❌ Notifications FAILED: $e');
-  }
-
   runApp(
     ChangeNotifierProvider(
       create: (_) => AppSettings(),
-      child: const VisionAidApp(),
+      child: VisionAidApp(),
     ),
   );
 }
@@ -57,8 +51,12 @@ class VisionAidApp extends StatelessWidget {
       themeMode: settings.themeMode,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      locale: settings.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: const _AppGate(),
     );
+
   }
 }
 

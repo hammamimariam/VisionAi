@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class ImagePickerWidget extends StatelessWidget {
   final String title;
@@ -28,9 +29,10 @@ class ImagePickerWidget extends StatelessWidget {
       }
     } catch (e) {
       if (context.mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Could not access image: $e',
+            content: Text(l10n.couldNotAccessImage(e.toString()),
                 style: GoogleFonts.poppins(fontSize: 13)),
           ),
         );
@@ -39,6 +41,7 @@ class ImagePickerWidget extends StatelessWidget {
   }
 
   void _showOptions(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     showModalBottomSheet(
       context: context,
@@ -59,7 +62,7 @@ class ImagePickerWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            Text('Choose Image Source',
+            Text(l10n.chooseImageSource,
                 style: GoogleFonts.poppins(
                     fontSize: 16, fontWeight: FontWeight.w700,
                     color: isDark ? AppColors.darkText : AppColors.lightText)),
@@ -67,7 +70,7 @@ class ImagePickerWidget extends StatelessWidget {
             Row(children: [
               _SourceBtn(
                 icon: Icons.camera_alt_rounded,
-                label: 'Camera',
+                label: l10n.camera,
                 gradient: AppColors.purpleGradient,
                 glowColor: AppColors.primary,
                 onTap: () {
@@ -79,7 +82,7 @@ class ImagePickerWidget extends StatelessWidget {
               const SizedBox(width: 14),
               _SourceBtn(
                 icon: Icons.photo_library_rounded,
-                label: 'Gallery',
+                label: l10n.pickFromGallery,
                 gradient: AppColors.tealGradient,
                 glowColor: AppColors.secondary,
                 onTap: () {
@@ -97,6 +100,7 @@ class ImagePickerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
@@ -135,16 +139,16 @@ class ImagePickerWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600, fontSize: 14,
                   color: isDark ? AppColors.darkText : AppColors.lightText)),
           const SizedBox(height: 5),
-          Text('Tap to open camera or gallery',
+          Text(l10n.tapToOpenCamera,
               style: GoogleFonts.poppins(
                   fontSize: 12,
                   color: isDark ? AppColors.darkSub : AppColors.lightSub)),
           const SizedBox(height: 14),
           Row(mainAxisSize: MainAxisSize.min, children: [
-            _MiniChip(icon: Icons.camera_alt_rounded, label: 'Camera',
+            _MiniChip(icon: Icons.camera_alt_rounded, label: l10n.camera,
                 color: AppColors.primary, isDark: isDark),
             const SizedBox(width: 8),
-            _MiniChip(icon: Icons.photo_library_rounded, label: 'Gallery',
+            _MiniChip(icon: Icons.photo_library_rounded, label: l10n.pickFromGallery,
                 color: AppColors.secondary, isDark: isDark),
           ]),
         ]),

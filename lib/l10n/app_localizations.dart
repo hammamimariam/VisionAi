@@ -477,6 +477,654 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Contact'**
   String get contact;
+
+  /// No description provided for @goodGreetingMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour,'**
+  String get goodGreetingMorning;
+
+  /// No description provided for @goodGreetingAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon après-midi,'**
+  String get goodGreetingAfternoon;
+
+  /// No description provided for @goodGreetingEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir,'**
+  String get goodGreetingEvening;
+
+  /// No description provided for @aiFeatures.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonctionnalités IA'**
+  String get aiFeatures;
+
+  /// No description provided for @onDevice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur l’appareil'**
+  String get onDevice;
+
+  /// No description provided for @onDeviceAI.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA sur l’appareil'**
+  String get onDeviceAI;
+
+  /// No description provided for @freePlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit'**
+  String get freePlan;
+
+  /// No description provided for @featureOCRDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extraire du texte depuis une image'**
+  String get featureOCRDesc;
+
+  /// No description provided for @featureBarcodeDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner des codes instantanément'**
+  String get featureBarcodeDesc;
+
+  /// No description provided for @featureLabelDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reconnaître des objets avec score de confiance'**
+  String get featureLabelDesc;
+
+  /// No description provided for @featureTranslate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire'**
+  String get featureTranslate;
+
+  /// No description provided for @featureTranslateDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Support multilingue en temps réel'**
+  String get featureTranslateDesc;
+
+  /// No description provided for @offline.
+  ///
+  /// In fr, this message translates to:
+  /// **'100% Hors ligne'**
+  String get offline;
+
+  /// No description provided for @privacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privé'**
+  String get privacy;
+
+  /// No description provided for @realTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps réel'**
+  String get realTime;
+
+  /// No description provided for @proTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Astuce'**
+  String get proTip;
+
+  /// No description provided for @ocrTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour de meilleurs résultats OCR, utilisez une bonne lumière et une police nette.'**
+  String get ocrTip;
+
+  /// No description provided for @ocrScanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner OCR'**
+  String get ocrScanner;
+
+  /// No description provided for @ocrDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extraire du texte depuis une image'**
+  String get ocrDesc;
+
+  /// No description provided for @readingText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture du texte avec IA...'**
+  String get readingText;
+
+  /// No description provided for @extractedText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte extrait'**
+  String get extractedText;
+
+  /// No description provided for @wordsDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} mots détectés'**
+  String wordsDetected(Object count);
+
+  /// No description provided for @translateText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire le texte'**
+  String get translateText;
+
+  /// No description provided for @barcodeScanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner QR & Codes-barres'**
+  String get barcodeScanner;
+
+  /// No description provided for @scanningCodes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche de codes...'**
+  String get scanningCodes;
+
+  /// No description provided for @supportedFormats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formats supportés'**
+  String get supportedFormats;
+
+  /// No description provided for @codesFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} codes trouvés'**
+  String codesFound(Object count, Object plural);
+
+  /// No description provided for @detected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détecté'**
+  String get detected;
+
+  /// No description provided for @noBarcodeDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun code détecté'**
+  String get noBarcodeDetected;
+
+  /// No description provided for @clearImageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacez l’image pour rescanner'**
+  String get clearImageHint;
+
+  /// No description provided for @copied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copié'**
+  String get copied;
+
+  /// No description provided for @objectRecognition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reconnaissance d’objets'**
+  String get objectRecognition;
+
+  /// No description provided for @objectDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA identifie des objets avec score de confiance'**
+  String get objectDesc;
+
+  /// No description provided for @recognizingObjects.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reconnaissance des objets...'**
+  String get recognizingObjects;
+
+  /// No description provided for @objectsFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} objets trouvés'**
+  String objectsFound(Object count);
+
+  /// No description provided for @translateLabels.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire'**
+  String get translateLabels;
+
+  /// No description provided for @reTranslate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Re-traduire'**
+  String get reTranslate;
+
+  /// No description provided for @translate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire'**
+  String get translate;
+
+  /// No description provided for @textToText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduction texte à texte (sans OCR)'**
+  String get textToText;
+
+  /// No description provided for @originalText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte original'**
+  String get originalText;
+
+  /// No description provided for @typeOrPaste.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisir ou coller le texte ici...'**
+  String get typeOrPaste;
+
+  /// No description provided for @translateTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduire vers'**
+  String get translateTo;
+
+  /// No description provided for @translating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduction...'**
+  String get translating;
+
+  /// No description provided for @translationResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduction — {language}'**
+  String translationResult(Object language);
+
+  /// No description provided for @translationFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de traduction'**
+  String get translationFailed;
+
+  /// No description provided for @skip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get skip;
+
+  /// No description provided for @continueText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continueText;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get getStarted;
+
+  /// No description provided for @obPage1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vision sur l’appareil'**
+  String get obPage1Title;
+
+  /// No description provided for @obPage1Subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analysez et comprenez vos images instantanément avec ML Kit.'**
+  String get obPage1Subtitle;
+
+  /// No description provided for @obPage2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'OCR + Traduction'**
+  String get obPage2Title;
+
+  /// No description provided for @obPage2Subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extrayez du texte et traduisez en quelques secondes.'**
+  String get obPage2Subtitle;
+
+  /// No description provided for @obPage3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour tout le monde'**
+  String get obPage3Title;
+
+  /// No description provided for @obPage3Subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapide, privé et pensé pour l’accessibilité.'**
+  String get obPage3Subtitle;
+
+  /// No description provided for @appearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get appearance;
+
+  /// No description provided for @darkModeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Basculer entre thème clair et sombre'**
+  String get darkModeSub;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue de l’app'**
+  String get appLanguage;
+
+  /// No description provided for @feedback.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get feedback;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effets sonores'**
+  String get soundEffects;
+
+  /// No description provided for @soundEffectsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jouer des sons sur succès et erreurs'**
+  String get soundEffectsSub;
+
+  /// No description provided for @hapticFeedback.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour haptique'**
+  String get hapticFeedback;
+
+  /// No description provided for @hapticFeedbackSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vibrer lors du scan et du succès'**
+  String get hapticFeedbackSub;
+
+  /// No description provided for @account.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get account;
+
+  /// No description provided for @signOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get signOutConfirm;
+
+  /// No description provided for @signOutMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devrez vous reconnecter pour continuer.'**
+  String get signOutMessage;
+
+  /// No description provided for @chooseImageSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la source de l’image'**
+  String get chooseImageSource;
+
+  /// No description provided for @tapToOpenCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez pour ouvrir la caméra'**
+  String get tapToOpenCamera;
+
+  /// No description provided for @couldNotAccessImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’accéder à l’image : {error}'**
+  String couldNotAccessImage(Object error);
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour continuer'**
+  String get loginSubtitle;
+
+  /// No description provided for @signIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get signIn;
+
+  /// No description provided for @signupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription'**
+  String get signupTitle;
+
+  /// No description provided for @fullName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get fullName;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get emailAddress;
+
+  /// No description provided for @password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get password;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get createAccount;
+
+  /// No description provided for @privacyNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le traitement reste sur votre appareil autant que possible.'**
+  String get privacyNote;
+
+  /// No description provided for @aiSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapide • Privé • Hors ligne'**
+  String get aiSubtitle;
+
+  /// No description provided for @errUserNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur introuvable'**
+  String get errUserNotFound;
+
+  /// No description provided for @errWrongPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe incorrect'**
+  String get errWrongPassword;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail déjà utilisé'**
+  String get errEmailInUse;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe trop faible'**
+  String get errWeakPassword;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail invalide'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur réseau. Réessayez.'**
+  String get errNetwork;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue. Réessayez.'**
+  String get errGeneric;
+
+  /// No description provided for @errorLoadingHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors du chargement : {error}'**
+  String errorLoadingHistory(Object error);
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément supprimé'**
+  String get itemDeleted;
+
+  /// No description provided for @clearHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer l’historique'**
+  String get clearHistory;
+
+  /// No description provided for @deleteAllConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer tout ?'**
+  String get deleteAllConfirm;
+
+  /// No description provided for @tabAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get tabAll;
+
+  /// No description provided for @tabOCR.
+  ///
+  /// In fr, this message translates to:
+  /// **'OCR'**
+  String get tabOCR;
+
+  /// No description provided for @tabQRCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes'**
+  String get tabQRCode;
+
+  /// No description provided for @tabObjects.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objets'**
+  String get tabObjects;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun historique'**
+  String get noHistory;
+
+  /// No description provided for @aboutDescTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos de VisionAI'**
+  String get aboutDescTitle;
+
+  /// No description provided for @technologies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Technologies'**
+  String get technologies;
+
+  /// No description provided for @features.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonctionnalités'**
+  String get features;
+
+  /// No description provided for @featureDarkLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode sombre et clair'**
+  String get featureDarkLight;
+
+  /// No description provided for @featureMultilingual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interface multilingue'**
+  String get featureMultilingual;
+
+  /// No description provided for @featureHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des résultats'**
+  String get featureHistory;
+
+  /// No description provided for @featureNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get featureNotifications;
+
+  /// No description provided for @featureSounds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effets sonores'**
+  String get featureSounds;
+
+  /// No description provided for @featureVibration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour haptique'**
+  String get featureVibration;
+
+  /// No description provided for @featureCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier les résultats'**
+  String get featureCopy;
+
+  /// No description provided for @featureOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonctionne hors ligne'**
+  String get featureOffline;
+
+  /// No description provided for @documentation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documentation'**
+  String get documentation;
+
+  /// No description provided for @mlKitDocs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Docs Google ML Kit'**
+  String get mlKitDocs;
+
+  /// No description provided for @mlKitPub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Packages ML Kit sur pub.dev'**
+  String get mlKitPub;
 }
 
 class _AppLocalizationsDelegate

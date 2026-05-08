@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../services/settings_service.dart';
 import '../services/auth_service.dart';
-import '../services/audio_service.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'login_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -13,6 +13,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     final settings = context.watch<AppSettings>();
     final auth = AuthService();
 
@@ -23,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
           pinned: true,
           backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
           title: Text(
-            'Settings',
+            l10n.settings,
             style: GoogleFonts.poppins(
               fontWeight: FontWeight.w700,
               fontSize: 18,
@@ -40,120 +41,112 @@ class SettingsScreen extends StatelessWidget {
               _ProfileCard(email: auth.currentUser?.email, isDark: isDark),
               const SizedBox(height: 24),
 
-              // ── Appearance ─────────────────────────────────────────────────
-              _SectionLabel(label: 'Appearance', isDark: isDark),
-              const SizedBox(height: 10),
-              _SettingsCard(isDark: isDark, children: [
-                _SwitchTile(
-                  icon: Icons.dark_mode_rounded,
-                  iconColor: AppColors.primary,
-                  title: 'Dark Mode',
-                  subtitle: 'Switch between light and dark',
-                  value: settings.isDarkMode,
-                  onChanged: (_) => settings.toggleDarkMode(),
-                  isDark: isDark,
-                ),
-                _Divider(isDark: isDark),
-                // ── App Language (Arabic / French / English) ─────────────────
-                _NavTile(
-                  icon: Icons.language_rounded,
-                  iconColor: AppColors.secondary,
-                  title: 'App Language',
-                  subtitle: _localeName(settings.locale.languageCode),
-                  isDark: isDark,
-                  onTap: () => _showLanguagePicker(context, settings, isDark),
-                ),
+               // ── Appearance ─────────────────────────────────────────────────
+               _SectionLabel(label: l10n.appearance, isDark: isDark),
+               const SizedBox(height: 10),
+               _SettingsCard(isDark: isDark, children: [
+                 _SwitchTile(
+                   icon: Icons.dark_mode_rounded,
+                   iconColor: AppColors.primary,
+                   title: l10n.darkMode,
+                   subtitle: l10n.darkModeSub,
+                   value: settings.isDarkMode,
+                   onChanged: (_) => settings.toggleDarkMode(),
+                   isDark: isDark,
+                 ),
+                 _Divider(isDark: isDark),
+                 // ── App Language (Arabic / French / English) ─────────────────
+                 _NavTile(
+                   icon: Icons.language_rounded,
+                   iconColor: AppColors.secondary,
+                   title: l10n.appLanguage,
+                   subtitle: _localeName(settings.locale.languageCode),
+                   isDark: isDark,
+                   onTap: () => _showLanguagePicker(context, settings, isDark),
+                 ),
               ]),
               const SizedBox(height: 20),
 
-              // ── Feedback ───────────────────────────────────────────────────
-              _SectionLabel(label: 'Feedback', isDark: isDark),
+               // ── Feedback ───────────────────────────────────────────────────
+               _SectionLabel(label: l10n.feedback, isDark: isDark),
+               const SizedBox(height: 10),
+               _SettingsCard(isDark: isDark, children: [
+                 _SwitchTile(
+                   icon: Icons.volume_up_rounded,
+                   iconColor: AppColors.accentWarm,
+                   title: l10n.soundEffects,
+                   subtitle: l10n.soundEffectsSub,
+                   value: settings.soundEnabled,
+                   onChanged: (_) async {
+                     await settings.toggleSound();
+                   },
+                   isDark: isDark,
+                 ),
+                 _Divider(isDark: isDark),
+                 _SwitchTile(
+                   icon: Icons.vibration_rounded,
+                   iconColor: AppColors.accent,
+                   title: l10n.hapticFeedback,
+                   subtitle: l10n.hapticFeedbackSub,
+                   value: settings.vibrationEnabled,
+                   onChanged: (_) async {
+                     await settings.toggleVibration();
+                   },
+                   isDark: isDark,
+                 ),
+               ]),
+               const SizedBox(height: 20),
+
+               // ── Account ────────────────────────────────────────────────────
+               _SectionLabel(label: l10n.account, isDark: isDark),
               const SizedBox(height: 10),
-              _SettingsCard(isDark: isDark, children: [
-                _SwitchTile(
-                  icon: Icons.volume_up_rounded,
-                  iconColor: AppColors.accentWarm,
-                  title: 'Sound Effects',
-                  subtitle: 'Play sounds on scan results',
-                  value: settings.soundEnabled,
-                  onChanged: (_) async {
-                    await settings.toggleSound();
-                    // Play a test sound when enabling
-                    if (settings.soundEnabled) {
-                      await AudioService.playSuccessSound(true);
-                    }
-                  },
-                  isDark: isDark,
-                ),
-                _Divider(isDark: isDark),
-                _SwitchTile(
-                  icon: Icons.vibration_rounded,
-                  iconColor: AppColors.accent,
-                  title: 'Haptic Feedback',
-                  subtitle: 'Vibrate on actions',
-                  value: settings.vibrationEnabled,
-                  onChanged: (_) async {
-                    await settings.toggleVibration();
-                    // Give a test vibration when enabling
-                    if (settings.vibrationEnabled) {
-                      await AudioService.vibrateOnSuccess(true);
-                    }
-                  },
-                  isDark: isDark,
-                ),
-              ]),
+               _SettingsCard(isDark: isDark, children: [
+                 _NavTile(
+                   icon: Icons.logout_rounded,
+                   iconColor: AppColors.errorRed,
+                   title: l10n.signOut,
+                   subtitle: auth.currentUser?.email ?? '',
+                   isDark: isDark,
+                   titleColor: AppColors.errorRed,
+                   onTap: () => _showLogout(context, auth, isDark),
+                 ),
+               ]),
               const SizedBox(height: 20),
 
-              // ── Account ────────────────────────────────────────────────────
-              _SectionLabel(label: 'Account', isDark: isDark),
-              const SizedBox(height: 10),
-              _SettingsCard(isDark: isDark, children: [
-                _NavTile(
-                  icon: Icons.logout_rounded,
-                  iconColor: AppColors.errorRed,
-                  title: 'Sign Out',
-                  subtitle: auth.currentUser?.email ?? '',
-                  isDark: isDark,
-                  titleColor: AppColors.errorRed,
-                  onTap: () => _showLogout(context, auth, isDark),
-                ),
-              ]),
-              const SizedBox(height: 20),
-
-              // ── About ──────────────────────────────────────────────────────
-              Center(
-                child: Column(children: [
-                  Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      gradient: AppColors.primaryGradient,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: const Icon(
-                      Icons.visibility_rounded,
-                      color: Colors.white,
-                      size: 26,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'VisionAid AI',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      color: isDark ? AppColors.darkText : AppColors.lightText,
-                    ),
-                  ),
-                  Text(
-                    'v1.0.0  ·  On-device AI',
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                    ),
-                  ),
-                ]),
-              ),
+               // ── About ──────────────────────────────────────────────────────
+               Center(
+                 child: Column(children: [
+                   Container(
+                     width: 52,
+                     height: 52,
+                     decoration: BoxDecoration(
+                       gradient: AppColors.primaryGradient,
+                       borderRadius: BorderRadius.circular(16),
+                     ),
+                     child: const Icon(
+                       Icons.visibility_rounded,
+                       color: Colors.white,
+                       size: 26,
+                     ),
+                   ),
+                   const SizedBox(height: 10),
+                   Text(
+                     l10n.appTitle,
+                     style: GoogleFonts.poppins(
+                       fontWeight: FontWeight.w700,
+                       fontSize: 15,
+                       color: isDark ? AppColors.darkText : AppColors.lightText,
+                     ),
+                   ),
+                   Text(
+                     'v1.0.0  ·  ${l10n.onDeviceAI}',
+                     style: GoogleFonts.poppins(
+                       fontSize: 12,
+                       color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                     ),
+                   ),
+                 ]),
+               ),
             ]),
           ),
         ),
@@ -180,6 +173,7 @@ class SettingsScreen extends StatelessWidget {
     AppSettings settings,
     bool isDark,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       backgroundColor: isDark ? AppColors.darkCard : Colors.white,
@@ -187,7 +181,7 @@ class SettingsScreen extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _BottomPicker(
-        title: 'App Language',
+        title: l10n.appLanguage,
         isDark: isDark,
         options: const [
           _PickerOption(label: '🇬🇧  English', value: 'en'),
@@ -205,6 +199,7 @@ class SettingsScreen extends StatelessWidget {
 
   // ── Logout dialog ──────────────────────────────────────────────────────────
   void _showLogout(BuildContext context, AuthService auth, bool isDark) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -212,14 +207,14 @@ class SettingsScreen extends StatelessWidget {
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         title: Text(
-          'Sign Out',
+          l10n.signOutConfirm,
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w700,
             color: isDark ? AppColors.darkText : AppColors.lightText,
           ),
         ),
         content: Text(
-          'Are you sure you want to sign out?',
+          l10n.signOutMessage,
           style: GoogleFonts.poppins(
             color: isDark ? AppColors.darkSub : AppColors.lightSub,
           ),
@@ -228,7 +223,7 @@ class SettingsScreen extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              'Cancel',
+              l10n.cancel,
               style: GoogleFonts.poppins(
                 color: isDark ? AppColors.darkSub : AppColors.lightSub,
               ),
@@ -256,7 +251,7 @@ class SettingsScreen extends StatelessWidget {
               );
             },
             child: Text(
-              'Sign Out',
+              l10n.signOut,
               style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
             ),
           ),
@@ -274,6 +269,7 @@ class _ProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final name = email != null
         ? email!.split('@').first.replaceAll('.', ' ')
         : 'User';
@@ -331,22 +327,22 @@ class _ProfileCard extends StatelessWidget {
                 ),
               ]),
         ),
-        Container(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            'Free',
-            style: GoogleFonts.poppins(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+         Container(
+           padding:
+               const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+           decoration: BoxDecoration(
+             color: Colors.white.withOpacity(0.2),
+             borderRadius: BorderRadius.circular(10),
+           ),
+           child: Text(
+             l10n.freePlan,
+             style: GoogleFonts.poppins(
+               color: Colors.white,
+               fontSize: 12,
+               fontWeight: FontWeight.w600,
+             ),
+           ),
+         ),
       ]),
     );
   }

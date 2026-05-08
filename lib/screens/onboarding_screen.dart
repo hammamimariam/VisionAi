@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -18,32 +19,30 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   late Animation<double> _fade;
   late Animation<Offset> _slide;
 
-  static const _pages = [
+  // _pages is built dynamically using l10n in build()
+  List<_OBData> _buildPages(AppLocalizations l10n) => [
     _OBData(
       gradient: AppColors.purpleGradient,
       icon: Icons.visibility_rounded,
-      glowColor: Color(0xFF7C6BFF),
-      title: 'See the World\nDifferently',
-      subtitle:
-          'VisionAid AI uses on-device machine learning to help you understand your visual environment instantly.',
+      glowColor: const Color(0xFF7C6BFF),
+      title: l10n.obPage1Title,
+      subtitle: l10n.obPage1Subtitle,
       badge: '✦  AI-POWERED',
     ),
     _OBData(
       gradient: AppColors.tealGradient,
       icon: Icons.document_scanner_rounded,
-      glowColor: Color(0xFF00D4AA),
-      title: 'Scan, Read &\nTranslate',
-      subtitle:
-          'Extract text from any image with OCR and translate it into your preferred language in real time.',
+      glowColor: const Color(0xFF00D4AA),
+      title: l10n.obPage2Title,
+      subtitle: l10n.obPage2Subtitle,
       badge: '✦  OCR + TRANSLATE',
     ),
     _OBData(
       gradient: AppColors.coralGradient,
       icon: Icons.auto_awesome_rounded,
-      glowColor: Color(0xFFFF6B9D),
-      title: 'Your Intelligent\nAssistant',
-      subtitle:
-          'Recognize objects with confidence scores, scan QR codes, and get AI insights — all offline.',
+      glowColor: const Color(0xFFFF6B9D),
+      title: l10n.obPage3Title,
+      subtitle: l10n.obPage3Subtitle,
       badge: '✦  ACCESSIBILITY FIRST',
     ),
   ];
@@ -68,7 +67,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   void _next() {
-    if (_page < _pages.length - 1) {
+    final pagesCount = _buildPages(AppLocalizations.of(context)!).length;
+    if (_page < pagesCount - 1) {
       _pageCtrl.nextPage(
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOutCubic,
@@ -96,7 +96,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final glow = _pages[_page].glowColor;
+    final l10n = AppLocalizations.of(context)!;
+    final pages = _buildPages(l10n);
+    final glow = pages[_page].glowColor;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
@@ -113,89 +115,89 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           child: _GlowOrb(color: glow, size: 220, opacity: 0.12),
         ),
         Column(children: [
-          // Skip
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topRight,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 20, top: 6),
-                child: TextButton(
-                  onPressed: _finish,
-                  child: Text('Skip',
-                      style: GoogleFonts.poppins(
-                        color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                        fontWeight: FontWeight.w500,
-                      )),
-                ),
-              ),
-            ),
-          ),
-          // Pages
-          Expanded(
-            child: PageView.builder(
-              controller: _pageCtrl,
-              itemCount: _pages.length,
-              onPageChanged: (i) {
-                setState(() => _page = i);
-                _animCtrl.reset();
-                _animCtrl.forward();
-              },
-              itemBuilder: (_, i) => _PageContent(
-                data: _pages[i],
-                isDark: isDark,
-                fade: _fade,
-                slide: _slide,
-              ),
-            ),
-          ),
-          // Dots + CTA
-          Padding(
-            padding: const EdgeInsets.fromLTRB(28, 0, 28, 44),
-            child: Column(children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(_pages.length, (i) => AnimatedContainer(
-                  duration: const Duration(milliseconds: 350),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: i == _page ? 28 : 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: i == _page
-                        ? _pages[_page].glowColor
-                        : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                )),
-              ),
-              const SizedBox(height: 28),
-              GestureDetector(
-                onTap: _next,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  width: double.infinity, height: 62,
-                  decoration: BoxDecoration(
-                    gradient: _pages[_page].gradient,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: glow.withOpacity(0.42),
-                        blurRadius: 24, offset: const Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: Center(
-                    child: Text(
-                      _page == _pages.length - 1 ? 'Get Started  →' : 'Continue  →',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white, fontWeight: FontWeight.w700,
-                        fontSize: 16, letterSpacing: 0.3,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ]),
-          ),
+           // Skip
+           SafeArea(
+             child: Align(
+               alignment: Alignment.topRight,
+               child: Padding(
+                 padding: const EdgeInsets.only(right: 20, top: 6),
+                 child: TextButton(
+                   onPressed: _finish,
+                   child: Text(l10n.skip,
+                       style: GoogleFonts.poppins(
+                         color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                         fontWeight: FontWeight.w500,
+                       )),
+                 ),
+               ),
+             ),
+           ),
+           // Pages
+           Expanded(
+             child: PageView.builder(
+               controller: _pageCtrl,
+               itemCount: pages.length,
+               onPageChanged: (i) {
+                 setState(() => _page = i);
+                 _animCtrl.reset();
+                 _animCtrl.forward();
+               },
+               itemBuilder: (_, i) => _PageContent(
+                 data: pages[i],
+                 isDark: isDark,
+                 fade: _fade,
+                 slide: _slide,
+               ),
+             ),
+           ),
+           // Dots + CTA
+           Padding(
+             padding: const EdgeInsets.fromLTRB(28, 0, 28, 44),
+             child: Column(children: [
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: List.generate(pages.length, (i) => AnimatedContainer(
+                   duration: const Duration(milliseconds: 350),
+                   margin: const EdgeInsets.symmetric(horizontal: 4),
+                   width: i == _page ? 28 : 8,
+                   height: 8,
+                   decoration: BoxDecoration(
+                     color: i == _page
+                         ? pages[_page].glowColor
+                         : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                     borderRadius: BorderRadius.circular(4),
+                   ),
+                 )),
+               ),
+               const SizedBox(height: 28),
+               GestureDetector(
+                 onTap: _next,
+                 child: AnimatedContainer(
+                   duration: const Duration(milliseconds: 300),
+                   width: double.infinity, height: 62,
+                   decoration: BoxDecoration(
+                     gradient: pages[_page].gradient,
+                     borderRadius: BorderRadius.circular(20),
+                     boxShadow: [
+                       BoxShadow(
+                         color: glow.withOpacity(0.42),
+                         blurRadius: 24, offset: const Offset(0, 10),
+                       ),
+                     ],
+                   ),
+                   child: Center(
+                     child: Text(
+                      _page == pages.length - 1 ? '${l10n.getStarted}  →' : '${l10n.continueText}  →',
+                       style: GoogleFonts.poppins(
+                         color: Colors.white, fontWeight: FontWeight.w700,
+                         fontSize: 16, letterSpacing: 0.3,
+                       ),
+                     ),
+                   ),
+                 ),
+               ),
+             ]),
+           ),
         ]),
       ]),
     );

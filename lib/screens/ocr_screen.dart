@@ -3,16 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-
 import '../models/result_model.dart';
-import '../services/audio_service.dart';
 import '../services/database_service.dart';
 import '../services/mlkit_service.dart';
-import '../services/settings_service.dart';
 import '../widgets/ai_pulse_widget.dart';
 import '../widgets/image_picker_widget.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'translate_text_screen.dart';
 
 class OcrScreen extends StatefulWidget {
@@ -51,7 +48,7 @@ class _OcrScreenState extends State<OcrScreen>
   }
 
   Future<void> _process(File image) async {
-    final settings = context.read<AppSettings>();
+    final l10n = AppLocalizations.of(context)!;
 
     setState(() {
       _image = image;
@@ -64,7 +61,7 @@ class _OcrScreenState extends State<OcrScreen>
       setState(() {
         _text = recognized.isNotEmpty
             ? recognized
-            : 'No text found in image.';
+            : l10n.noTextFound;
         _processing = false;
       });
 
@@ -72,11 +69,7 @@ class _OcrScreenState extends State<OcrScreen>
       _resultCtrl.forward();
 
       if (recognized.isNotEmpty) {
-        await AudioService.vibrateOnSuccess(settings.vibrationEnabled);
-        await AudioService.playSuccessSound(settings.soundEnabled);
         // OCR only: no translation here.
-      } else {
-        await AudioService.vibrateOnError(settings.vibrationEnabled);
       }
     } catch (e) {
       setState(() {
@@ -99,7 +92,7 @@ class _OcrScreenState extends State<OcrScreen>
           createdAt: DateTime.now(),
         ),
       );
-      if (mounted) _snack('✅  Saved to history');
+      if (mounted) _snack('✅  ${AppLocalizations.of(context)!.savedToHistory}');
     } catch (e) {
       if (mounted) _snack('❌  Save failed: $e');
     }
@@ -107,7 +100,7 @@ class _OcrScreenState extends State<OcrScreen>
 
   void _copy() {
     Clipboard.setData(ClipboardData(text: _text));
-    _snack('📋  Text copied to clipboard');
+    _snack('📋  ${AppLocalizations.of(context)!.copiedToClipboard}');
   }
 
   void _snack(String msg) {
@@ -124,6 +117,7 @@ class _OcrScreenState extends State<OcrScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
@@ -147,62 +141,62 @@ class _OcrScreenState extends State<OcrScreen>
                 ),
               ],
             ],
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: const BoxDecoration(
-                  gradient: AppColors.purpleGradient,
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 42,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(
-                                Icons.document_scanner_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'OCR Scanner',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  'Extract text from any image',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white70,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+             flexibleSpace: FlexibleSpaceBar(
+               background: Container(
+                 decoration: const BoxDecoration(
+                   gradient: AppColors.purpleGradient,
+                 ),
+                 child: SafeArea(
+                   child: Padding(
+                     padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
+                     child: Column(
+                       mainAxisAlignment: MainAxisAlignment.end,
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Row(
+                           children: [
+                             Container(
+                               width: 42,
+                               height: 42,
+                               decoration: BoxDecoration(
+                                 color: Colors.white.withOpacity(0.2),
+                                 borderRadius: BorderRadius.circular(12),
+                               ),
+                               child: const Icon(
+                                 Icons.document_scanner_rounded,
+                                 color: Colors.white,
+                                 size: 22,
+                               ),
+                             ),
+                             const SizedBox(width: 12),
+                             Column(
+                               crossAxisAlignment: CrossAxisAlignment.start,
+                               children: [
+                                 Text(
+                                   l10n.ocrScanner,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white,
+                                     fontSize: 18,
+                                     fontWeight: FontWeight.w700,
+                                   ),
+                                 ),
+                                 Text(
+                                   l10n.ocrDesc,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white70,
+                                     fontSize: 12,
+                                   ),
+                                 ),
+                               ],
+                             ),
+                           ],
+                         ),
+                       ],
+                     ),
+                   ),
+                 ),
+               ),
+             ),
           ),
           SliverPadding(
             padding: const EdgeInsets.all(20),
@@ -217,7 +211,7 @@ class _OcrScreenState extends State<OcrScreen>
                 if (_processing) ...[
                   const SizedBox(height: 24),
                   AiPulseWidget(
-                    message: 'Reading text with AI...',
+                    message: l10n.readingText,
                     color: AppColors.primary,
                   ),
                 ],
@@ -269,10 +263,12 @@ class _PickerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       children: [
         ImagePickerWidget(
-          title: 'Select or capture an image',
+          title: l10n.selectSource,
           onImageSelected: onPick,
         ),
         if (image != null) ...[
@@ -317,12 +313,13 @@ class _ResultSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
         _TextCard(
           isDark: isDark,
-          title: 'Extracted Text',
-          subtitle: '${text.split(' ').length} words detected',
+          title: l10n.extractedText,
+          subtitle: l10n.wordsDetected(text.split(' ').length),
           content: text,
           accent: AppColors.primary,
           icon: Icons.text_fields_rounded,
@@ -348,7 +345,7 @@ class _ResultSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Translate Text',
+                  l10n.translateText,
                   style: GoogleFonts.poppins(
                     color: AppColors.secondary,
                     fontWeight: FontWeight.w600,

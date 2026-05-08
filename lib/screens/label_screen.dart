@@ -3,17 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
-import 'package:provider/provider.dart';
+
 import '../services/mlkit_service.dart';
-import '../services/audio_service.dart';
 import '../services/database_service.dart';
-import '../services/settings_service.dart';
 import '../services/translation_service.dart';
 import '../models/result_model.dart';
 import '../widgets/image_picker_widget.dart';
 import '../widgets/ai_pulse_widget.dart';
 import '../widgets/confidence_bar.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class LabelScreen extends StatefulWidget {
   const LabelScreen({super.key});
@@ -52,7 +51,6 @@ class _LabelScreenState extends State<LabelScreen>
   }
 
   Future<void> _process(File image) async {
-    final settings = context.read<AppSettings>();
     setState(() {
       _image = image;
       _processing = true;
@@ -69,9 +67,7 @@ class _LabelScreenState extends State<LabelScreen>
       _resultCtrl.reset();
       _resultCtrl.forward();
       if (labels.isNotEmpty) {
-        await AudioService.vibrateOnSuccess(settings.vibrationEnabled);
-        await AudioService.playSuccessSound(settings.soundEnabled);
-        if (settings.translationEnabled) await _translateLabels();
+        await _translateLabels();
       }
     } catch (_) {
       setState(() => _processing = false);
@@ -79,19 +75,21 @@ class _LabelScreenState extends State<LabelScreen>
   }
 
   Future<void> _translateLabels() async {
-    final settings = context.read<AppSettings>();
-    if (!settings.translationEnabled || _labels.isEmpty) return;
+    if (_labels.isEmpty) return;
     setState(() => _translating = true);
+
     try {
       final results = <String>[];
       for (final lbl in _labels) {
         final r = await TranslationService.translate(
+
           text: lbl.label,
           sourceLanguage: TranslateLanguage.english,
-          targetLanguage: settings.translationLanguage,
+          targetLanguage: TranslateLanguage.french,
         );
         results.add(r);
       }
+
       setState(() {
         _translated = results;
         _showTranslation = true;
@@ -104,6 +102,7 @@ class _LabelScreenState extends State<LabelScreen>
 
   Future<void> _save() async {
     if (_labels.isEmpty) return;
+    final l10n = AppLocalizations.of(context)!;
     final content = _labels
         .asMap()
         .entries
@@ -118,7 +117,7 @@ class _LabelScreenState extends State<LabelScreen>
       await DatabaseService.insertResult(
         ResultModel(
           type: 'label',
-          title: 'Object Recognition',
+          title: l10n.objectRecognition,
           content: content,
           imagePath: _image?.path,
           createdAt: DateTime.now(),
@@ -127,7 +126,7 @@ class _LabelScreenState extends State<LabelScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅  Saved to history', style: GoogleFonts.poppins()),
+            content: Text('✅  ${l10n.savedToHistory}', style: GoogleFonts.poppins()),
           ),
         );
       }
@@ -145,7 +144,7 @@ class _LabelScreenState extends State<LabelScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final settings = context.watch<AppSettings>();
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
@@ -168,93 +167,93 @@ class _LabelScreenState extends State<LabelScreen>
                   onPressed: _save,
                 ),
             ],
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: const BoxDecoration(
-                  gradient: AppColors.coralGradient,
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 42,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(
-                                Icons.image_search_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Object Recognition',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  'AI identifies objects with confidence scores',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white70,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+             flexibleSpace: FlexibleSpaceBar(
+               background: Container(
+                 decoration: const BoxDecoration(
+                   gradient: AppColors.coralGradient,
+                 ),
+                 child: SafeArea(
+                   child: Padding(
+                     padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
+                     child: Column(
+                       mainAxisAlignment: MainAxisAlignment.end,
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Row(
+                           children: [
+                             Container(
+                               width: 42,
+                               height: 42,
+                               decoration: BoxDecoration(
+                                 color: Colors.white.withOpacity(0.2),
+                                 borderRadius: BorderRadius.circular(12),
+                               ),
+                               child: const Icon(
+                                 Icons.image_search_rounded,
+                                 color: Colors.white,
+                                 size: 22,
+                               ),
+                             ),
+                             const SizedBox(width: 12),
+                             Column(
+                               crossAxisAlignment: CrossAxisAlignment.start,
+                               children: [
+                                 Text(
+                                   l10n.objectRecognition,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white,
+                                     fontSize: 18,
+                                     fontWeight: FontWeight.w700,
+                                   ),
+                                 ),
+                                 Text(
+                                   l10n.objectDesc,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white70,
+                                     fontSize: 12,
+                                   ),
+                                 ),
+                               ],
+                             ),
+                           ],
+                         ),
+                       ],
+                     ),
+                   ),
+                 ),
+               ),
+             ),
           ),
 
           SliverPadding(
             padding: const EdgeInsets.all(20),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                ImagePickerWidget(
-                  title: 'Select or capture an image',
-                  onImageSelected: _process,
+          sliver: SliverList(
+            delegate: SliverChildListDelegate([
+              ImagePickerWidget(
+                title: l10n.selectSource,
+                onImageSelected: _process,
+              ),
+
+              if (_image != null) ...[
+                const SizedBox(height: 16),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.file(
+                    _image!,
+                    width: double.infinity,
+                    height: 200,
+                    fit: BoxFit.cover,
+                  ),
                 ),
+              ],
 
-                if (_image != null) ...[
-                  const SizedBox(height: 16),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Image.file(
-                      _image!,
-                      width: double.infinity,
-                      height: 200,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ],
-
-                if (_processing) ...[
-                  const SizedBox(height: 24),
-                  AiPulseWidget(
-                    message: 'Recognizing objects...',
-                    color: AppColors.accent,
-                  ),
-                ],
+              if (_processing) ...[
+                const SizedBox(height: 24),
+                AiPulseWidget(
+                  message: l10n.recognizingObjects,
+                  color: AppColors.accent,
+                ),
+              ],
 
                 if (_labels.isNotEmpty && !_processing) ...[
                   const SizedBox(height: 24),
@@ -267,7 +266,7 @@ class _LabelScreenState extends State<LabelScreen>
                         Row(
                           children: [
                             Text(
-                              '${_labels.length} Objects Found',
+                              l10n.objectsFound(_labels.length),
                               style: GoogleFonts.poppins(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -277,9 +276,9 @@ class _LabelScreenState extends State<LabelScreen>
                               ),
                             ),
                             const Spacer(),
-                            if (settings.translationEnabled)
-                              GestureDetector(
-                                onTap: _translating ? null : _translateLabels,
+                            GestureDetector(
+                                  onTap: _translating ? null : _translateLabels,
+
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 12,
@@ -309,8 +308,8 @@ class _LabelScreenState extends State<LabelScreen>
                                       const SizedBox(width: 6),
                                       Text(
                                         _showTranslation
-                                            ? 'Re-translate'
-                                            : 'Translate',
+                                            ? l10n.reTranslate
+                                            : l10n.translateLabels,
                                         style: GoogleFonts.poppins(
                                           color: Colors.white,
                                           fontSize: 12,

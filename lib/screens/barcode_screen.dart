@@ -3,15 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_mlkit_barcode_scanning/google_mlkit_barcode_scanning.dart';
-import 'package:provider/provider.dart';
 import '../services/mlkit_service.dart';
-import '../services/audio_service.dart';
 import '../services/database_service.dart';
-import '../services/settings_service.dart';
 import '../models/result_model.dart';
 import '../widgets/image_picker_widget.dart';
 import '../widgets/ai_pulse_widget.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class BarcodeScreen extends StatefulWidget {
   const BarcodeScreen({super.key});
@@ -48,14 +46,12 @@ class _BarcodeScreenState extends State<BarcodeScreen>
   }
 
   Future<void> _process(File image) async {
-    final settings = context.read<AppSettings>();
     setState(() {
       _image = image;
       _processing = true;
       _hasResult = false;
       _barcodes = [];
     });
-    await AudioService.vibrateOnScan(settings.vibrationEnabled);
     try {
       final barcodes = await BarcodeScanService.scanBarcodes(image);
       setState(() {
@@ -65,23 +61,17 @@ class _BarcodeScreenState extends State<BarcodeScreen>
       });
       _resultCtrl.reset();
       _resultCtrl.forward();
-      if (barcodes.isNotEmpty) {
-        await AudioService.vibrateOnSuccess(settings.vibrationEnabled);
-        await AudioService.playSuccessSound(settings.soundEnabled);
-      } else {
-        await AudioService.vibrateOnError(settings.vibrationEnabled);
-      }
     } catch (_) {
       setState(() {
         _hasResult = true;
         _processing = false;
       });
-      await AudioService.vibrateOnError(settings.vibrationEnabled);
     }
   }
 
   Future<void> _save() async {
     if (_barcodes.isEmpty) return;
+    final l10n = AppLocalizations.of(context)!;
     final content = _barcodes
         .map(
           (b) =>
@@ -92,7 +82,7 @@ class _BarcodeScreenState extends State<BarcodeScreen>
       await DatabaseService.insertResult(
         ResultModel(
           type: 'barcode',
-          title: 'QR / Barcode Scan',
+          title: l10n.barcodeScanner,
           content: content,
           imagePath: _image?.path,
           createdAt: DateTime.now(),
@@ -101,7 +91,7 @@ class _BarcodeScreenState extends State<BarcodeScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅  Saved to history', style: GoogleFonts.poppins()),
+            content: Text('✅  ${l10n.savedToHistory}', style: GoogleFonts.poppins()),
           ),
         );
       }
@@ -119,6 +109,7 @@ class _BarcodeScreenState extends State<BarcodeScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
       body: CustomScrollView(
@@ -140,62 +131,62 @@ class _BarcodeScreenState extends State<BarcodeScreen>
                   onPressed: _save,
                 ),
             ],
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: const BoxDecoration(
-                  gradient: AppColors.tealGradient,
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 42,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(
-                                Icons.qr_code_scanner_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'QR & Barcode Scanner',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  'QR · EAN-13 · Code128 · PDF417',
-                                  style: GoogleFonts.poppins(
-                                    color: Colors.white70,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+             flexibleSpace: FlexibleSpaceBar(
+               background: Container(
+                 decoration: const BoxDecoration(
+                   gradient: AppColors.tealGradient,
+                 ),
+                 child: SafeArea(
+                   child: Padding(
+                     padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
+                     child: Column(
+                       mainAxisAlignment: MainAxisAlignment.end,
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Row(
+                           children: [
+                             Container(
+                               width: 42,
+                               height: 42,
+                               decoration: BoxDecoration(
+                                 color: Colors.white.withOpacity(0.2),
+                                 borderRadius: BorderRadius.circular(12),
+                               ),
+                               child: const Icon(
+                                 Icons.qr_code_scanner_rounded,
+                                 color: Colors.white,
+                                 size: 22,
+                               ),
+                             ),
+                             const SizedBox(width: 12),
+                             Column(
+                               crossAxisAlignment: CrossAxisAlignment.start,
+                               children: [
+                                 Text(
+                                   l10n.barcodeScanner,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white,
+                                     fontSize: 18,
+                                     fontWeight: FontWeight.w700,
+                                   ),
+                                 ),
+                                 Text(
+                                   l10n.barcodeDesc,
+                                   style: GoogleFonts.poppins(
+                                     color: Colors.white70,
+                                     fontSize: 11,
+                                   ),
+                                 ),
+                               ],
+                             ),
+                           ],
+                         ),
+                       ],
+                     ),
+                   ),
+                 ),
+               ),
+             ),
           ),
           SliverPadding(
             padding: const EdgeInsets.all(20),
@@ -204,7 +195,7 @@ class _BarcodeScreenState extends State<BarcodeScreen>
                 _FormatsRow(isDark: isDark),
                 const SizedBox(height: 20),
                 ImagePickerWidget(
-                  title: 'Select or capture an image',
+                  title: l10n.selectSource,
                   onImageSelected: _process,
                 ),
                 if (_image != null) ...[
@@ -222,7 +213,7 @@ class _BarcodeScreenState extends State<BarcodeScreen>
                 if (_processing) ...[
                   const SizedBox(height: 24),
                   AiPulseWidget(
-                    message: 'Scanning for codes...',
+                    message: l10n.scanningCodes,
                     color: AppColors.secondary,
                   ),
                 ],
@@ -282,6 +273,7 @@ class _FormatsRow extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -303,7 +295,7 @@ class _FormatsRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                'Supported Formats',
+                l10n.supportedFormats,
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -353,10 +345,11 @@ class _ResultHeader extends StatelessWidget {
   const _ResultHeader({required this.count, required this.isDark});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Text(
-          '$count Code${count > 1 ? "s" : ""} Found',
+          l10n.codesFound(count, count > 1 ? 's' : ''),
           style: GoogleFonts.poppins(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -371,7 +364,7 @@ class _ResultHeader extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
-            '✓ Detected',
+            l10n.detected,
             style: GoogleFonts.poppins(
               color: AppColors.secondary,
               fontSize: 11,
@@ -389,6 +382,7 @@ class _EmptyResult extends StatelessWidget {
   const _EmptyResult({required this.isDark});
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -417,7 +411,7 @@ class _EmptyResult extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'No codes detected',
+                  l10n.noBarcodeDetected,
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
@@ -425,7 +419,7 @@ class _EmptyResult extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Try a clearer, well-lit image.',
+                  l10n.clearImageHint,
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     color: isDark ? AppColors.darkSub : AppColors.lightSub,
@@ -452,6 +446,8 @@ class _BarcodeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final format = BarcodeScanService.getFormatName(barcode.format);
     final type = BarcodeScanService.getBarcodeTypeName(barcode.type);
     final value = barcode.rawValue ?? 'N/A';
@@ -515,18 +511,18 @@ class _BarcodeCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              GestureDetector(
-                onTap: () {
-                  Clipboard.setData(ClipboardData(text: value));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        '📋  Copied!',
-                        style: GoogleFonts.poppins(),
-                      ),
-                    ),
-                  );
-                },
+               GestureDetector(
+                 onTap: () {
+                   Clipboard.setData(ClipboardData(text: value));
+                   ScaffoldMessenger.of(context).showSnackBar(
+                     SnackBar(
+                       content: Text(
+                         '📋  ${l10n.copied}',
+                         style: GoogleFonts.poppins(),
+                       ),
+                     ),
+                   );
+                 },
                 child: Container(
                   width: 36,
                   height: 36,
@@ -553,7 +549,7 @@ class _BarcodeCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Value: ',
+                '${l10n.value}: ',
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,

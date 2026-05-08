@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../services/translation_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
 class TranslateTextScreen extends StatefulWidget {
@@ -43,31 +44,36 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
   }
 
   Future<void> _translate() async {
-    final settings = context.read<AppSettings>();
-    final input = _sourceController.text;
-    final text = input.trim();
-    if (text.isEmpty) return;
-
-    if (!settings.translationEnabled) {
-      // Keep behavior consistent with existing screens: if feature disabled,
-      // don't translate.
-      return;
-    }
-
-    setState(() {
-      _translating = true;
-      _translation = '';
-    });
-
     try {
+      final settings = context.read<AppSettings>();
+      final input = _sourceController.text;
+      final text = input.trim();
+      if (text.isEmpty) return;
+
+      setState(() {
+        _translating = true;
+        _translation = '';
+      });
+
+
       final result = await TranslationService.translateAutoDetect(
         text: text,
         targetLanguage: _targetLanguage,
       );
 
+      if (!mounted) return;
       setState(() => _translation = result);
-    } catch (e) {
-      setState(() => _translation = 'Translation error: $e');
+       } catch (e) {
+       if (!mounted) return;
+       setState(() => _translation = 'Translation error: $e');
+       ScaffoldMessenger.of(context).showSnackBar(
+         SnackBar(
+           content: Text(
+             AppLocalizations.of(context)!.translationFailed,
+             style: GoogleFonts.poppins(fontSize: 13),
+           ),
+         ),
+       );
     } finally {
       if (mounted) {
         setState(() => _translating = false);
@@ -75,13 +81,14 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
     }
   }
 
+
   void _copyTranslation() {
     final content = _translation.trim();
     if (content.isEmpty) return;
     Clipboard.setData(ClipboardData(text: content));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('✅ Text copied', style: GoogleFonts.poppins(fontSize: 13)),
+        content: Text('✅ ${AppLocalizations.of(context)!.copiedToClipboard}', style: GoogleFonts.poppins(fontSize: 13)),
       ),
     );
   }
@@ -89,6 +96,7 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : AppColors.lightBg,
@@ -102,40 +110,40 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
                   color: isDark ? Colors.white : Colors.black),
               onPressed: () => Navigator.pop(context),
             ),
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: const BoxDecoration(
-                  gradient: AppColors.primaryGradient,
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Translate',
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Text to text translation (no OCR)',
-                          style: GoogleFonts.poppins(
-                            color: Colors.white70,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+             flexibleSpace: FlexibleSpaceBar(
+               background: Container(
+                 decoration: const BoxDecoration(
+                   gradient: AppColors.primaryGradient,
+                 ),
+                 child: SafeArea(
+                   child: Padding(
+                     padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
+                     child: Column(
+                       mainAxisAlignment: MainAxisAlignment.end,
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Text(
+                           l10n.translate,
+                           style: GoogleFonts.poppins(
+                             color: Colors.white,
+                             fontSize: 22,
+                             fontWeight: FontWeight.w800,
+                           ),
+                         ),
+                         const SizedBox(height: 4),
+                         Text(
+                           l10n.textToText,
+                           style: GoogleFonts.poppins(
+                             color: Colors.white70,
+                             fontSize: 12,
+                           ),
+                         ),
+                       ],
+                     ),
+                   ),
+                 ),
+               ),
+             ),
             actions: [
               if (_translation.isNotEmpty)
                 IconButton(
@@ -157,28 +165,28 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
                       color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Original text',
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? AppColors.darkText : AppColors.lightText,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _sourceController,
-                        maxLines: 5,
-                        minLines: 4,
-                        keyboardType: TextInputType.multiline,
-                        decoration: InputDecoration(
-                          hintText: 'Type or paste text here...',
-                          hintStyle: GoogleFonts.poppins(
-                            color: isDark ? AppColors.darkSub : AppColors.lightSub,
-                          ),
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
+                     children: [
+                       Text(
+                         l10n.originalText,
+                         style: GoogleFonts.poppins(
+                           fontSize: 13,
+                           fontWeight: FontWeight.w700,
+                           color: isDark ? AppColors.darkText : AppColors.lightText,
+                         ),
+                       ),
+                       const SizedBox(height: 12),
+                       TextField(
+                         controller: _sourceController,
+                         maxLines: 5,
+                         minLines: 4,
+                         keyboardType: TextInputType.multiline,
+                         decoration: InputDecoration(
+                           hintText: l10n.typeOrPaste,
+                           hintStyle: GoogleFonts.poppins(
+                             color: isDark ? AppColors.darkSub : AppColors.lightSub,
+                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: BorderSide(
@@ -213,21 +221,21 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
                       const SizedBox(height: 14),
 
                       Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Translate to',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark
-                                        ? AppColors.darkText
-                                        : AppColors.lightText,
-                                  ),
-                                ),
+                         children: [
+                           Expanded(
+                             child: Column(
+                               crossAxisAlignment: CrossAxisAlignment.start,
+                               children: [
+                                 Text(
+                                   l10n.translateTo,
+                                   style: GoogleFonts.poppins(
+                                     fontSize: 13,
+                                     fontWeight: FontWeight.w700,
+                                     color: isDark
+                                         ? AppColors.darkText
+                                         : AppColors.lightText,
+                                   ),
+                                 ),
                                 const SizedBox(height: 10),
                                 DropdownButtonFormField<TranslateLanguage>(
                                   initialValue: _targetLanguage,
@@ -269,23 +277,23 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
 
                       const SizedBox(height: 14),
 
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton.icon(
-                          onPressed: _translating
-                              ? null
-                              : () {
-                                  FocusScope.of(context).unfocus();
-                                  _translate();
-                                },
-                          icon: const Icon(Icons.translate_rounded),
-                          label: Text(
-                            _translating ? 'Translating...' : 'Translate',
-                            style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                       SizedBox(
+                         width: double.infinity,
+                         child: ElevatedButton.icon(
+                           onPressed: _translating
+                               ? null
+                               : () {
+                                   FocusScope.of(context).unfocus();
+                                   _translate();
+                                 },
+                           icon: const Icon(Icons.translate_rounded),
+                           label: Text(
+                             _translating ? l10n.translating : l10n.translate,
+                             style: GoogleFonts.poppins(
+                               fontSize: 14,
+                               fontWeight: FontWeight.w700,
+                             ),
+                           ),
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             backgroundColor: AppColors.secondary,
@@ -324,16 +332,16 @@ class _TranslateTextScreenState extends State<TranslateTextScreen> {
                       ),
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Translation — ${TranslationService.getLanguageName(_targetLanguage)}',
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.secondary,
-                          ),
-                        ),
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Text(
+                           l10n.translationResult(TranslationService.getLanguageName(_targetLanguage)),
+                           style: GoogleFonts.poppins(
+                             fontSize: 13,
+                             fontWeight: FontWeight.w700,
+                             color: AppColors.secondary,
+                           ),
+                         ),
                         const SizedBox(height: 12),
                         SelectableText(
                           _translation,

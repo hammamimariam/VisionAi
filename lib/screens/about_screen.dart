@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -8,11 +9,12 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'À Propos',
+          l10n.about,
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
       ),
@@ -43,40 +45,40 @@ class AboutScreen extends StatelessWidget {
                       size: 44,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'VisionAI',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  Text(
-                    'Version 1.0.0',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white70,
-                      fontSize: 13,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      'Powered by Firebase ML Kit',
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
+                   const SizedBox(height: 16),
+                   Text(
+                     l10n.appTitle,
+                     style: GoogleFonts.poppins(
+                       color: Colors.white,
+                       fontSize: 28,
+                       fontWeight: FontWeight.w800,
+                     ),
+                   ),
+                   Text(
+                     'v1.0.0  ·  On device',
+                     style: GoogleFonts.poppins(
+                       color: Colors.white70,
+                       fontSize: 13,
+                     ),
+                   ),
+                   const SizedBox(height: 8),
+                   Container(
+                     padding: const EdgeInsets.symmetric(
+                       horizontal: 14,
+                       vertical: 6,
+                     ),
+                     decoration: BoxDecoration(
+                       color: Colors.white.withOpacity(0.2),
+                       borderRadius: BorderRadius.circular(20),
+                     ),
+                     child: Text(
+                       'Powered by ML Kit',
+                       style: GoogleFonts.poppins(
+                         color: Colors.white,
+                         fontSize: 12,
+                       ),
+                     ),
+                   ),
                 ],
               ),
             ),
@@ -85,11 +87,11 @@ class AboutScreen extends StatelessWidget {
 
             // Description
             _InfoCard(
-              title: 'Description',
+              title: l10n.aboutDescTitle,
               icon: Icons.info_outline_rounded,
               color: const Color(0xFF6C63FF),
               child: Text(
-                'VisionAI est une application mobile intelligente développée avec Flutter qui exploite Firebase ML Kit pour offrir des fonctionnalités avancées de vision par ordinateur et d\'analyse d\'images, entièrement sur l\'appareil (offline).',
+                l10n.aboutDescription,
                 style: GoogleFonts.poppins(fontSize: 13, height: 1.6),
               ),
             ),
@@ -98,32 +100,29 @@ class AboutScreen extends StatelessWidget {
 
             // ML Kit services
             _InfoCard(
-              title: 'Services ML Kit utilisés',
+              title: l10n.mlKitServices,
               icon: Icons.auto_awesome_rounded,
               color: const Color(0xFF00D4AA),
               child: Column(
                 children: [
                   _ServiceRow(
                     icon: Icons.document_scanner_rounded,
-                    name: 'Reconnaissance de Texte (OCR)',
-                    description:
-                        'Extraction de texte depuis des images en temps réel',
+                    name: l10n.textRecognition,
+                    description: l10n.textRecognitionDesc,
                     color: const Color(0xFF6C63FF),
                   ),
                   const SizedBox(height: 10),
                   _ServiceRow(
                     icon: Icons.qr_code_scanner_rounded,
-                    name: 'Lecture de Codes-Barres',
-                    description:
-                        'QR Code, EAN-13, Code128, PDF417, Aztec, DataMatrix',
+                    name: l10n.barcodeScanning,
+                    description: l10n.barcodeDesc,
                     color: const Color(0xFF00D4AA),
                   ),
                   const SizedBox(height: 10),
                   _ServiceRow(
                     icon: Icons.label_rounded,
-                    name: 'Étiquetage d\'Image',
-                    description:
-                        'Identification d\'objets, animaux, lieux avec score de confiance',
+                    name: l10n.imageLabeling,
+                    description: l10n.labelingDesc,
                     color: const Color(0xFFFF6B6B),
                   ),
                 ],
@@ -134,7 +133,7 @@ class AboutScreen extends StatelessWidget {
 
             // Tech stack
             _InfoCard(
-              title: 'Technologies utilisées',
+              title: l10n.technologies,
               icon: Icons.code_rounded,
               color: const Color(0xFFFF8E53),
               child: Wrap(
@@ -150,9 +149,6 @@ class AboutScreen extends StatelessWidget {
                           'Google Fonts',
                           'Flutter Animate',
                           'Image Picker',
-                          'Local Notifications',
-                          'Audioplayers',
-                          'Vibration',
                           'SharedPreferences',
                         ]
                         .map(
@@ -186,19 +182,16 @@ class AboutScreen extends StatelessWidget {
 
             // Fonctionnalités
             _InfoCard(
-              title: 'Fonctionnalités',
+              title: l10n.features,
               icon: Icons.check_circle_outline_rounded,
               color: const Color(0xFF6C63FF),
               child: Column(
                 children: [
-                  _FeatureRow('Mode clair / sombre'),
-                  _FeatureRow('Multilingue (Français, English, العربية)'),
-                  _FeatureRow('Historique des résultats (SQLite)'),
-                  _FeatureRow('Notifications push'),
-                  _FeatureRow('Effets sonores'),
-                  _FeatureRow('Vibration haptique'),
-                  _FeatureRow('Copie dans le presse-papier'),
-                  _FeatureRow('Traitement entièrement offline'),
+                  _FeatureRow(l10n.featureDarkLight),
+                  _FeatureRow(l10n.featureMultilingual),
+                  _FeatureRow(l10n.featureHistory),
+                  _FeatureRow(l10n.featureCopy),
+                  _FeatureRow(l10n.featureOffline),
                 ],
               ),
             ),
@@ -207,19 +200,19 @@ class AboutScreen extends StatelessWidget {
 
             // Info doc
             _InfoCard(
-              title: 'Documentation officielle',
+              title: l10n.documentation,
               icon: Icons.link_rounded,
               color: const Color(0xFF00D4AA),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _LinkItem(
-                    label: 'ML Kit Google Developers',
+                    label: l10n.mlKitDocs,
                     url: 'https://developers.google.com/ml-kit',
                   ),
                   const SizedBox(height: 6),
                   _LinkItem(
-                    label: 'pub.dev ML Kit packages',
+                    label: l10n.mlKitPub,
                     url: 'https://pub.dev/packages?q=google_mlkit',
                   ),
                 ],
