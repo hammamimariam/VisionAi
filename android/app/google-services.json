@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "254415277477",
+    "project_id": "mlkit-app-ae983",
+    "storage_bucket": "mlkit-app-ae983.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:254415277477:android:d94d31bd24111074ce6c4c",
+        "android_client_info": {
+          "package_name": "com.example.mlkit_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYYS_K6P6iG40qHfPO60JH7sa7BmMgqMU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
